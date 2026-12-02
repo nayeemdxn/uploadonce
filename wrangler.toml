@@ -1,0 +1,37 @@
+# UploadOnce — Automation API (Cloudflare Worker)
+# Copy this file next to cloudflare-worker.js, fill in your KV namespace
+# ids (step 2 of DEPLOY.md), then run:  wrangler deploy
+
+name = "uploadonce-api"
+main = "cloudflare-worker.js"
+compatibility_date = "2024-11-01"
+
+# Wakes the Worker every minute to publish scheduled jobs whose time has come.
+[triggers]
+crons = ["* * * * *"]
+
+# OAuth tokens per user + platform  (wrangler kv namespace create TOKENS)
+[[kv_namespaces]]
+binding = "TOKENS"
+id = "REPLACE_WITH_YOUR_TOKENS_KV_ID"
+
+# Publish queue  (wrangler kv namespace create QUEUE)
+[[kv_namespaces]]
+binding = "QUEUE"
+id = "REPLACE_WITH_YOUR_QUEUE_KV_ID"
+
+# Plan status per user — free / premium  (wrangler kv namespace create USERS)
+[[kv_namespaces]]
+binding = "USERS"
+id = "REPLACE_WITH_YOUR_USERS_KV_ID"
+
+# Secrets are NOT stored here. Set each one with:
+#   wrangler secret put GOOGLE_CLIENT_ID
+#   wrangler secret put GOOGLE_CLIENT_SECRET
+#   wrangler secret put META_APP_ID
+#   wrangler secret put META_APP_SECRET
+#   wrangler secret put TIKTOK_CLIENT_KEY
+#   wrangler secret put TIKTOK_CLIENT_SECRET
+#   wrangler secret put STRIPE_SECRET_KEY
+#   wrangler secret put STRIPE_WEBHOOK_SECRET
+#   wrangler secret put STRIPE_PRICE_ID
