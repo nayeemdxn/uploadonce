@@ -309,3 +309,1050 @@
       .progress { height: 6px; border-radius: 99px; background: var(--surface-2); margin-top: 10px; overflow: hidden; display: none; }
       .progress.show { display: block; }
       .progress i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 99px; transition: width .3s ease; }
+
+      /* Limits table */
+      .limits { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+      .limits th, .limits td { text-align: left; padding: 13px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+      .limits th { font-size: 12.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-3); font-weight: 700; }
+      .limits td:first-child { font-weight: 700; white-space: nowrap; }
+      .limits .mono { font-size: 13px; }
+      .limits-wrap { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+      @media (max-width: 640px) {
+        .limits, .limits tbody, .limits tr, .limits td { display: block; width: 100%; }
+        .limits thead { display: none; }
+        .limits tr { border-bottom: 1px solid var(--line); padding: 8px 0; }
+        .limits td { border-bottom: 0; padding: 6px 14px; }
+        .limits td::before { content: attr(data-k); display: block; font-size: 11.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-3); font-weight: 700; margin-bottom: 2px; }
+      }
+
+      /* How it works / deploy */
+      .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+      .step { border-top: 3px solid var(--ink); padding-top: 16px; }
+      .step .n { font-family: var(--mono); font-size: 13px; color: var(--accent); font-weight: 600; }
+      .step h3 { margin: 6px 0 6px; font-size: 18px; font-weight: 800; letter-spacing: -0.015em; }
+      .step p { margin: 0; color: var(--ink-2); font-size: 14.5px; }
+      .deploy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+      .dcard { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+      .dcard h3 { margin: 0 0 8px; font-size: 17px; font-weight: 800; }
+      .dcard p, .dcard li { color: var(--ink-2); font-size: 14.5px; }
+      .dcard p { margin: 0 0 10px; }
+      .dcard ol, .dcard ul { margin: 0; padding-left: 20px; display: grid; gap: 5px; }
+      .dcard code { font-family: var(--mono); font-size: 12.5px; background: var(--surface-2); padding: 1px 6px; border-radius: 5px; word-break: break-all; }
+      .dcard { min-width: 0; overflow-wrap: break-word; }
+      .hero-note { margin: 20px 0 0; font-size: 14px; color: var(--ink-2); max-width: 62ch; display: flex; gap: 9px; align-items: flex-start; }
+      .hero-note .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warn); flex: none; margin-top: 7px; }
+      .hero-note a { font-weight: 700; color: var(--accent); }
+
+      /* Plan bar (freemium) */
+      .planbar {
+        display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+        border: 1px solid var(--line); border-radius: 12px; padding: 13px 16px; margin-bottom: 20px;
+      }
+      .plan-badge { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; background: var(--ink); color: var(--bg); padding: 5px 11px; border-radius: 999px; }
+      .plan-badge.premium { background: var(--accent); color: #fff; }
+      .planbar .usage { font-size: 14px; color: var(--ink-2); font-weight: 600; flex: 1 1 200px; }
+      .planbar .usage b { color: var(--ink); }
+      .dots { display: inline-flex; gap: 5px; vertical-align: middle; margin-right: 8px; }
+      .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--surface-2); border: 1px solid var(--line); display: inline-block; }
+      .dots i.used { background: var(--accent); border-color: var(--accent); }
+
+      /* Pricing */
+      .price-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+      .price-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; display: flex; flex-direction: column; }
+      .price-card.hot { border-color: var(--accent); border-width: 2px; }
+      .price-card h3 { margin: 0 0 2px; font-size: 18px; font-weight: 800; }
+      .price-card .amt { font-size: 34px; font-weight: 900; letter-spacing: -0.03em; margin: 8px 0 2px; }
+      .price-card .amt span { font-size: 14px; font-weight: 600; color: var(--ink-2); letter-spacing: 0; }
+      .price-card ul { list-style: none; margin: 16px 0 22px; padding: 0; display: grid; gap: 9px; font-size: 14.5px; color: var(--ink-2); flex: 1; }
+      .price-card ul li { position: relative; padding-left: 22px; }
+      .price-card ul li::before { content: "✓"; color: var(--ok); font-weight: 800; position: absolute; left: 0; top: 0; }
+      .price-card .btn { width: 100%; }
+
+      /* API / downloads */
+      .dl-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+      .dl-btn {
+        display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line);
+        background: var(--surface); color: var(--ink); border-radius: 9px; padding: 9px 14px;
+        font-weight: 700; font-size: 13.5px; text-decoration: none; min-height: 42px; font-family: var(--mono);
+      }
+      .dl-btn:hover { background: var(--surface-2); }
+      .pcard .psched { display: none; margin-top: 12px; }
+      .pcard .psched.show { display: block; }
+      .pcard .psched label { font-size: 12.5px; font-weight: 700; color: var(--ink-2); display: block; margin-bottom: 5px; }
+      .pcard .psched input { width: 100%; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); padding: 8px 10px; font-size: 14px; }
+      .sched-mode { margin-top: 14px; display: none; }
+      .sched-mode.show { display: block; }
+      .check-pill { display: inline-flex; align-items: center; gap: 9px; font-weight: 600; font-size: 14.5px; cursor: pointer; padding: 8px 4px; min-height: 40px; }
+      .check-pill input { accent-color: var(--accent); width: 18px; height: 18px; min-height: 18px; margin: 0; }
+
+      footer { border-top: 1px solid var(--line); padding: 34px 0 46px; margin-top: 20px; }
+      .foot { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; justify-content: space-between; color: var(--ink-2); font-size: 14px; }
+      .foot nav { display: flex; gap: 18px; flex-wrap: wrap; }
+      .foot a { text-decoration: none; font-weight: 600; padding: 6px 2px; display: inline-block; }
+      .foot a:hover { color: var(--ink); }
+
+      /* Modal */
+      .overlay {
+        position: fixed; inset: 0; background: rgba(10,10,12,.55); z-index: 80;
+        display: none; align-items: flex-end; justify-content: center; padding: 0;
+      }
+      .overlay.open { display: flex; }
+      .modal {
+        background: var(--surface); color: var(--ink); width: 100%; max-width: 480px;
+        border-radius: 18px 18px 0 0; padding: 26px 24px 30px; max-height: 88vh; overflow-y: auto;
+      }
+      @media (min-width: 640px) { .overlay { align-items: center; padding: 20px; } .modal { border-radius: 18px; } }
+      .modal .mhead { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+      .modal h3 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+      .modal .x { margin-left: auto; background: var(--surface-2); border: 0; width: 38px; height: 38px; border-radius: 50%; font-size: 17px; cursor: pointer; color: var(--ink); flex: none; }
+      .modal p { color: var(--ink-2); font-size: 14.5px; }
+      .msteps { list-style: none; margin: 18px 0; padding: 0; display: grid; gap: 0; }
+      .msteps li { display: flex; gap: 13px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
+      .msteps li:last-child { border-bottom: 0; }
+      .msteps .mn {
+        width: 26px; height: 26px; border-radius: 50%; background: var(--surface-2); color: var(--ink-2);
+        font-family: var(--mono); font-size: 13px; font-weight: 600; display: grid; place-items: center; flex: none; margin-top: 1px;
+      }
+      .msteps li.active .mn { background: var(--accent); color: #fff; }
+      .msteps li.done .mn { background: var(--ok); color: #fff; }
+      .msteps li.dim { opacity: .45; }
+      .msteps b { display: block; font-size: 15px; }
+      .msteps span { color: var(--ink-2); font-size: 13.5px; }
+      .domain-chip {
+        font-family: var(--mono); font-size: 13px; background: var(--surface-2); border-radius: 8px;
+        padding: 9px 12px; display: flex; align-items: center; gap: 8px; margin: 4px 0 16px; word-break: break-all;
+      }
+      .domain-chip .lock { color: var(--ok); font-weight: 700; }
+      .modal .btn { width: 100%; }
+      .modal .alt { text-align: center; margin-top: 12px; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .btn, .progress i, .switch input, .switch input::after { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="wrap nav-in">
+        <a class="brand" href="#top" aria-label="UploadOnce home">
+          <span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.8v16.4c0 .9 1 1.5 1.8 1L21 13a1.2 1.2 0 0 0 0-2L7.8 2.9C7 2.4 6 2.9 6 3.8Z"/></svg></span>
+          UploadOnce
+        </a>
+        <nav class="nav-links" aria-label="Sections">
+          <a href="#app">Publisher</a>
+          <a href="#limits">Platform limits</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#how">How it works</a>
+          <a href="#deploy">Self-host</a>
+        </nav>
+        <a class="btn btn-accent" href="#app">Start publishing</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <div class="wrap">
+        <div class="hero">
+          <h1>One video.<br />Every platform. <span class="hl">Done.</span></h1>
+          <p class="lede">Upload a video once, write the title and caption once, and prepare a post for YouTube, Facebook, Instagram and TikTok in a single pass. Your text and video are checked against each platform's official limits as you go, so problems show up here — before anything is published.</p>
+          <div class="hero-cta">
+            <a class="btn btn-accent" href="#app">Publish a video</a>
+            <a class="btn btn-ghost" href="#how">See how it works</a>
+          </div>
+          <p class="hero-note"><span class="dot"></span><span><b>Preview build.</b> The complete publisher below — the official connect flow, live limit checks, scheduling and the queue — runs in this page. Posting to real accounts switches on when the site owner registers the platform developer apps: <a href="#deploy">see Self-host</a>.</span></p>
+          <div class="hero-stats" role="list">
+            <div role="listitem"><b>4</b><span>platforms, one upload</span></div>
+            <div role="listitem"><b>1×</b><span>write the caption once</span></div>
+            <div role="listitem"><b>Live</b><span>official limit checks</span></div>
+            <div role="listitem"><b>Any time</b><span>publish now or schedule</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ APP ============ -->
+      <section id="app" style="padding-top: 20px;">
+        <div class="wrap">
+          <div class="sec-head">
+            <span class="step-tag">Publisher</span>
+            <h2>Connect, upload, publish</h2>
+            <p>Accounts connect through each platform's own official sign-in — never by typing a username or password here. This preview walks the complete flow; live connections activate once the owner registers the developer apps (see Self-host).</p>
+          </div>
+
+          <ol class="stepper" id="stepper" aria-label="Your progress">
+            <li data-step="1"><span class="sn">1</span><span>Connect accounts</span></li>
+            <li data-step="2"><span class="sn">2</span><span>Add a video</span></li>
+            <li data-step="3"><span class="sn">3</span><span>Write the caption</span></li>
+            <li data-step="4"><span class="sn">4</span><span>Publish or schedule</span></li>
+          </ol>
+
+          <!-- Step 1: connections -->
+          <div class="panel" id="connect-panel">
+            <h3>1 · Connect your accounts</h3>
+            <p class="sub">Each button opens the provider's official sign-in flow. You approve access on the provider's page, come back, and the account shows as connected.</p>
+
+            <div class="planbar" id="planbar">
+              <span class="plan-badge" id="plan-badge">Free plan</span>
+              <span class="usage"><span class="dots" id="plan-dots"><i></i><i></i><i></i></span><span id="plan-usage"><b>0 of 3</b> apps connected — free includes up to 3</span></span>
+              <button class="btn btn-accent btn-small" id="upgrade-btn" type="button">Upgrade to Premium</button>
+            </div>
+
+            <div class="muse-strip">
+              <div class="txt">
+                <b>Sign in with Muse</b>
+                <span>Your Muse account is the key to this workspace — connected accounts and your publishing queue are tied to it, and Muse can publish to your connected accounts from this link. Workspace sign-in activates when the owner deploys the site with Muse auth configured.</span>
+              </div>
+              <button class="btn btn-muse" id="muse-btn" type="button">Continue with Muse</button>
+              <span class="signed-in-chip" id="muse-chip" role="status">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6"/></svg>
+                Signed in with Muse
+              </span>
+            </div>
+
+            <div class="connect-grid" id="connect-grid"><!-- cards injected --></div>
+          </div>
+
+          <!-- Step 2: video -->
+          <div class="panel">
+            <h3>2 · Add your video</h3>
+            <p class="sub">The file is read on your device to check its duration and size against every platform's rules.</p>
+            <label class="drop" id="drop">
+              <input type="file" id="file" accept="video/*" />
+              <span class="big">Drop a video here, or tap to choose</span>
+              <span class="small">MP4, MOV, WebM and other common video formats</span>
+            </label>
+            <div class="fileinfo" id="fileinfo">
+              <div class="row">
+                <video id="preview" controls playsinline preload="metadata"></video>
+                <div class="filemeta">
+                  <b id="fi-name">—</b>
+                  <dl>
+                    <dt>Duration</dt><dd id="fi-dur">reading…</dd>
+                    <dt>Size</dt><dd id="fi-size">—</dd>
+                    <dt>Resolution</dt><dd id="fi-res">—</dd>
+                  </dl>
+                  <button class="link-btn" id="fi-remove" type="button">Remove and choose another</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: copy -->
+          <div class="panel">
+            <h3>3 · Write it once</h3>
+            <p class="sub">One title and one caption for everywhere. Each platform card below shows its official limit live — if a platform needs shorter copy, trim it to fit for that platform only.</p>
+            <div class="field">
+              <label for="title">Title <span class="hint">Used by YouTube; pre-fills other platforms</span></label>
+              <input type="text" id="title" placeholder="e.g. My latest project — start to finish" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label for="caption">Description / caption <span class="hint">Hashtags count toward Instagram's 30-hashtag limit</span></label>
+              <textarea id="caption" placeholder="Tell viewers what the video is about. Add your links and #hashtags here — the same text is adapted per platform below."></textarea>
+            </div>
+
+            <div class="pick-grid" id="pick-grid"><!-- platform validation cards injected --></div>
+          </div>
+
+          <!-- Step 4: schedule + publish -->
+          <div class="panel">
+            <h3>4 · Publish or schedule</h3>
+            <p class="sub">Send it everywhere now, or pick one time and every selected platform goes out together.</p>
+            <div class="sched">
+              <div class="radio-row" role="radiogroup" aria-label="When to publish">
+                <label class="radio-pill"><input type="radio" name="when" value="now" checked /><span>Publish now</span></label>
+                <label class="radio-pill"><input type="radio" name="when" value="later" /><span>Schedule</span></label>              </div>
+              <div class="when" id="when-box">
+                <div class="field" style="margin:0;">
+                  <label for="when-input">Date &amp; time <span class="hint">Asia/Dhaka time</span></label>
+                  <input type="datetime-local" id="when-input" />
+                </div>
+              </div>
+            </div>
+            <div class="sched-mode" id="sched-mode">
+              <label class="check-pill"><input type="checkbox" id="per-platform" /> Set a different time for each platform <span style="color:var(--ink-3);font-weight:500;">(times appear on each platform card in step 3)</span></label>
+            </div>
+            <div class="publish-row">
+              <button class="btn btn-accent" id="publish-btn" type="button">Add to publishing queue</button>
+              <span class="publish-msg" id="publish-msg">Select at least one connected platform to publish.</span>
+            </div>
+          </div>
+
+          <!-- Queue -->
+          <div class="panel">
+            <h3>Publishing queue</h3>
+            <p class="sub">Every platform gets its own job, with its own status — so one platform can never block the others.</p>
+            <div id="queue">
+              <div class="queue-empty" id="queue-empty">Nothing queued yet. Connect an account, add a video, and publish — jobs will appear here.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ LIMITS ============ -->
+      <section id="limits">
+        <div class="wrap">
+          <div class="sec-head">
+            <span class="step-tag">Reference</span>
+            <h2>Official platform limits, enforced live</h2>
+            <p>These are the limits each platform's own publishing API enforces. The publisher above checks your video and text against them as you type — and offers a one-tap trim when something is over.</p>
+          </div>
+          <div class="limits-wrap">
+            <table class="limits">
+              <thead>
+                <tr><th>Platform</th><th>Text limit</th><th>Video rules</th><th>Scheduling</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>YouTube</td>
+                  <td data-k="Text limit">Title <span class="mono">≤ 100</span> characters<br />Description <span class="mono">≤ 5,000</span> characters</td>
+                  <td data-k="Video rules">Upload via the YouTube Data API after a one-time channel verification</td>
+                  <td data-k="Scheduling">Set a future publish time on upload</td>
+                </tr>
+                <tr>
+                  <td>Facebook</td>
+                  <td data-k="Text limit">Post text <span class="mono">≤ 63,206</span> characters</td>
+                  <td data-k="Video rules">Reels via the API run <span class="mono">3–90</span> seconds; page videos can be longer</td>
+                  <td data-k="Scheduling">Native scheduled publishing for Pages</td>
+                </tr>
+                <tr>
+                  <td>Instagram</td>
+                  <td data-k="Text limit">Caption <span class="mono">≤ 2,200</span> characters, <span class="mono">≤ 30</span> hashtags</td>
+                  <td data-k="Video rules">Reels <span class="mono">3 sec – 15 min</span>, up to <span class="mono">300 MB</span></td>
+                  <td data-k="Scheduling">Queued and posted at the chosen time</td>
+                </tr>
+                <tr>
+                  <td>TikTok</td>
+                  <td data-k="Text limit">Caption <span class="mono">≤ 2,200</span> characters</td>
+                  <td data-k="Video rules">Up to <span class="mono">10 min</span> per video via the Content Posting API</td>
+                  <td data-k="Scheduling">Queued and posted at the chosen time</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PRICING ============ -->
+      <section id="pricing">
+        <div class="wrap">
+          <div class="sec-head">
+            <span class="step-tag">Pricing</span>
+            <h2>Free for 3 apps. Premium for everything.</h2>
+            <p>Connect up to 3 platforms free, forever. Need the fourth — or every future platform — go Premium once and connect without limits.</p>
+          </div>
+          <div class="price-grid">
+            <div class="price-card">
+              <h3>Free</h3>
+              <div class="amt">$0 <span>/ forever</span></div>
+              <ul>
+                <li>Connect up to <b>3 apps</b> (YouTube, Facebook, Instagram, TikTok — your choice)</li>
+                <li>Unlimited uploads to connected apps</li>
+                <li>Live official limit checks &amp; trim-to-fit</li>
+                <li>Publish now or schedule for all at once</li>
+              </ul>
+              <a class="btn btn-ghost" href="#app">Start free</a>
+            </div>
+            <div class="price-card hot">
+              <h3>Premium</h3>
+              <div class="amt">Unlimited <span>apps</span></div>
+              <ul>
+                <li>Connect <b>all 4 platforms</b> — and every platform added later</li>
+                <li>Everything in Free</li>
+                <li>Per-platform scheduling</li>
+                <li>Priority queue processing</li>
+              </ul>
+              <button class="btn btn-accent" id="upgrade-btn-2" type="button">Upgrade to Premium</button>
+            </div>
+          </div>
+          <p style="color:var(--ink-2);font-size:14px;margin:16px 0 0;">Premium is billed securely through <b>Stripe</b> — you pay on Stripe's own checkout page, and Premium switches on automatically when the payment completes. Site owners: connect your own Stripe account in the <a href="#deploy" style="font-weight:700;color:var(--accent);">Self-host → Payments</a> steps.</p>
+        </div>
+      </section>
+
+      <!-- ============ HOW ============ -->
+      <section id="how">
+        <div class="wrap">
+          <div class="sec-head">
+            <span class="step-tag">How it works</span>
+            <h2>Built on official sign-in, end to end</h2>
+            <p>No passwords are ever typed into this site. Connections use the same OAuth flows the platforms themselves provide, so sessions are official and long-lived.</p>
+          </div>
+          <div class="steps">
+            <div class="step">
+              <span class="n">01</span>
+              <h3>Sign in with Muse</h3>
+              <p>One Muse login unlocks the workspace in the deployed product: your connected accounts and your publishing queue belong to that login, so Muse can pick up the queue and publish to your accounts from this link.</p>
+            </div>
+            <div class="step">
+              <span class="n">02</span>
+              <h3>Connect each platform officially</h3>
+              <p>"Continue with Google" for YouTube, Meta's official connect for Facebook and Instagram, and TikTok's own login. You approve on the platform's page; in the deployed site, the resulting access tokens are stored server-side, never in the page.</p>
+            </div>
+            <div class="step">
+              <span class="n">03</span>
+              <h3>Upload once, publish everywhere</h3>
+              <p>Drop one video, write one caption. Limits are checked per platform, the queue posts now or at your scheduled time, and each platform reports its own result.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ DEPLOY ============ -->
+      <section id="deploy">
+        <div class="wrap">
+          <div class="sec-head">
+            <span class="step-tag">Self-host</span>
+            <h2>Run it on your own domain</h2>
+            <p>UploadOnce is a standard website: host the front end anywhere, connect your domain, and register the platform developer apps once to switch on live posting.</p>
+          </div>
+          <div class="deploy-grid">
+            <div class="dcard">
+              <h3>Host it anywhere</h3>
+              <p>Deploy the site to your own hosting or push it to GitHub and connect a host such as GitHub Pages, Netlify or Vercel. Add your custom domain — for example <b>logeachi.org</b> — in the host's DNS settings; no special server features are needed for the front end.</p>
+            </div>
+            <div class="dcard">
+              <h3>Register the developer apps</h3>
+              <ol>
+                <li><b>Google:</b> create a Google Cloud project, enable the YouTube Data API v3, and create an OAuth client — this powers "Continue with Google".</li>
+                <li><b>Meta:</b> create an app at developers.facebook.com for Facebook and Instagram posting, and complete app review for publishing permissions.</li>
+                <li><b>TikTok:</b> create an app at developers.tiktok.com and request Content Posting API approval.</li>
+              </ol>
+            </div>
+            <div class="dcard">
+              <h3>Connect the automation</h3>
+              <p>Add each app's client ID and secret to your server configuration, point the OAuth redirect URLs at your domain (for example <code>https://logeachi.org/auth/google/callback</code>), and the connect buttons on this page go live — the same queue then posts through the official APIs.</p>
+            </div>
+            <div class="dcard">
+              <h3>Automation API — Cloudflare Workers</h3>
+              <p>The automation backend ships as a ready-to-deploy <b>Cloudflare Worker</b>: OAuth callbacks that store tokens, the publish queue, a cron trigger that posts scheduled jobs every minute, and the Stripe webhook. Deploy it on your own Cloudflare account, then set <code>WORKER_API_URL</code> at the top of this page's script — that one line is where the API plugs in.</p>
+              <p style="margin-bottom:4px;"><b>Endpoints:</b></p>
+              <ul>
+                <li><code>POST /api/queue</code> · <code>GET /api/queue</code> — publish jobs &amp; statuses</li>
+                <li><code>GET /auth/google|meta|tiktok/start</code> — opens the provider's official sign-in</li>
+                <li><code>GET /auth/google|meta|tiktok/callback</code> — OAuth token exchange</li>
+                <li><code>POST /api/checkout</code> · <code>POST /api/stripe/webhook</code> — Premium billing</li>
+                <li>Cron <code>* * * * *</code> — publishes due scheduled jobs</li>
+              </ul>
+              <div class="dl-row">
+                <a class="dl-btn" href="data:application/javascript;base64,LyoqCiAqIFVwbG9hZE9uY2Ug4oCUIEF1dG9tYXRpb24gQVBJIChDbG91ZGZsYXJlIFdvcmtlcikKICogLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tCiAqIERlcGxveSB0aGlzIFdvcmtlciBvbiBZT1VSIE9XTiBDbG91ZGZsYXJlIGFjY291bnQsIHRoZW4gcG9pbnQgdGhlCiAqIHdlYnNpdGUgYXQgaXQgYnkgc2V0dGluZyBXT1JLRVJfQVBJX1VSTCBpbiB0aGUgc2l0ZSdzIGNvbmZpZwogKiAodG9wIG9mIHRoZSA8c2NyaXB0PiBpbiBpbmRleC5odG1sKS4KICoKICogV2hhdCBpdCBkb2VzCiAqICAgLSAvYXV0aC88cHJvdmlkZXI+L3N0YXJ0IHNlbmRzIHRoZSB1c2VyIHRvIHRoZSBwcm92aWRlcidzIE9GRklDSUFMCiAqICAgICBzaWduLWluIHBhZ2UgKEdvb2dsZSAvIE1ldGEgLyBUaWtUb2spIHdpdGggdGhpcyBzaXRlJ3MgY2xpZW50IGlkLAogKiAgICAgdGhlIHB1Ymxpc2hpbmcgc2NvcGVzLCBhbmQgYW4gZW5jb2RlZCBzdGF0ZSAodXNlciBpZCArIHJldHVybiBVUkwpLgogKiAgIC0gUmVjZWl2ZXMgdGhlIE9BdXRoIGNhbGxiYWNrcyBhbmQgc3RvcmVzIGVhY2ggdXNlcidzIGFjY2VzcyArCiAqICAgICByZWZyZXNoIHRva2VucyBpbiBLViAoYmluZGluZzogVE9LRU5TKSwgdGhlbiByZXR1cm5zIHRoZSBicm93c2VyCiAqICAgICB0byB0aGUgd2Vic2l0ZSB3aXRoID9jb25uZWN0ZWQ9PHBsYXRmb3JtPi4KICogICAtIEFjY2VwdHMgcHVibGlzaCBqb2JzIGZyb20gdGhlIHdlYnNpdGUgcXVldWUgKGJpbmRpbmc6IFFVRVVFKS4KICogICAtIEEgQ3JvbiBUcmlnZ2VyIChzZWUgd3JhbmdsZXIudG9tbCkgd2FrZXMgaXQgZXZlcnkgbWludXRlIHRvCiAqICAgICBwcm9jZXNzIGR1ZSBqb2JzIOKAlCBzY2hlZHVsZWQgcG9zdHMgZ28gb3V0IGF0IHRoZWlyIHNldCB0aW1lLgogKiAgIC0gQ3JlYXRlcyBTdHJpcGUgQ2hlY2tvdXQgc2Vzc2lvbnMgZm9yIHRoZSBQcmVtaXVtIHVwZ3JhZGUgYW5kCiAqICAgICByZWNvcmRzIHByZW1pdW0gc3RhdHVzIGZyb20gdGhlIFN0cmlwZSB3ZWJob29rLgogKgogKiBSZXF1aXJlZCBzZWNyZXRzIChzZXQgd2l0aCBgd3JhbmdsZXIgc2VjcmV0IHB1dCA8TkFNRT5gKToKICogICBHT09HTEVfQ0xJRU5UX0lELCBHT09HTEVfQ0xJRU5UX1NFQ1JFVAogKiAgIE1FVEFfQVBQX0lELCBNRVRBX0FQUF9TRUNSRVQKICogICBUSUtUT0tfQ0xJRU5UX0tFWSwgVElLVE9LX0NMSUVOVF9TRUNSRVQKICogICBTVFJJUEVfU0VDUkVUX0tFWSwgU1RSSVBFX1dFQkhPT0tfU0VDUkVULCBTVFJJUEVfUFJJQ0VfSUQKICoKICogUmVxdWlyZWQgS1YgbmFtZXNwYWNlcyAoY3JlYXRlIHdpdGggYHdyYW5nbGVyIGt2IG5hbWVzcGFjZSBjcmVhdGVgKToKICogICBUT0tFTlMgIOKAlCBvYXV0aCB0b2tlbnMgcGVyIHVzZXIrcGxhdGZvcm0KICogICBRVUVVRSAgIOKAlCBwZW5kaW5nIC8gc2NoZWR1bGVkIHB1Ymxpc2ggam9icwogKiAgIFVTRVJTICAg4oCUIHBsYW4gc3RhdHVzICgiZnJlZSIgfCAicHJlbWl1bSIpIHBlciB1c2VyCiAqLwoKY29uc3QgRlJFRV9BUFBfTElNSVQgPSAzOyAvLyBrZWVwIGluIHN5bmMgd2l0aCB0aGUgd2Vic2l0ZSBjb25maWcKCmV4cG9ydCBkZWZhdWx0IHsKICBhc3luYyBmZXRjaChyZXF1ZXN0LCBlbnYsIGN0eCkgewogICAgY29uc3QgdXJsID0gbmV3IFVSTChyZXF1ZXN0LnVybCk7CiAgICBjb25zdCBwYXRoID0gdXJsLnBhdGhuYW1lOwoKICAgIGlmIChyZXF1ZXN0Lm1ldGhvZCA9PT0gIk9QVElPTlMiKSByZXR1cm4gY29ycyhuZXcgUmVzcG9uc2UobnVsbCwgeyBzdGF0dXM6IDIwNCB9KSk7CgogICAgdHJ5IHsKICAgICAgLy8gLS0tLS0tLS0tLSBPQXV0aCBzdGFydDogc2VuZCB0aGUgdXNlciB0byB0aGUgcHJvdmlkZXIncyBvZmZpY2lhbCBzaWduLWluIC0tLS0tLS0tLS0KICAgICAgY29uc3Qgc3RhcnRNYXRjaCA9IHBhdGgubWF0Y2goL15cL2F1dGhcLyhnb29nbGV8bWV0YXx0aWt0b2spXC9zdGFydCQvKTsKICAgICAgaWYgKHN0YXJ0TWF0Y2ggJiYgcmVxdWVzdC5tZXRob2QgPT09ICJHRVQiKSB7CiAgICAgICAgcmV0dXJuIG9hdXRoU3RhcnQoc3RhcnRNYXRjaFsxXSwgdXJsLCBlbnYpOwogICAgICB9CgogICAgICAvLyAtLS0tLS0tLS0tIE9BdXRoIGNhbGxiYWNrcyAob2ZmaWNpYWwgcHJvdmlkZXIgcmVkaXJlY3RzIGxhbmQgaGVyZSkgLS0tLS0tLS0tLQogICAgICBpZiAocGF0aC5zdGFydHNXaXRoKCIvYXV0aC8iKSAmJiBwYXRoLmVuZHNXaXRoKCIvY2FsbGJhY2siKSkgewogICAgICAgIGNvbnN0IHByb3ZpZGVyID0gcGF0aC5zcGxpdCgiLyIpWzJdOyAvLyBnb29nbGUgfCBtZXRhIHwgdGlrdG9rCiAgICAgICAgcmV0dXJuIGF3YWl0IGhhbmRsZU9BdXRoQ2FsbGJhY2socHJvdmlkZXIsIHVybCwgZW52KTsKICAgICAgfQoKICAgICAgLy8gLS0tLS0tLS0tLSBRdWV1ZSAtLS0tLS0tLS0tCiAgICAgIGlmIChwYXRoID09PSAiL2FwaS9xdWV1ZSIgJiYgcmVxdWVzdC5tZXRob2QgPT09ICJQT1NUIikgewogICAgICAgIGNvbnN0IGpvYiA9IGF3YWl0IHJlcXVlc3QuanNvbigpOwogICAgICAgIGNvbnN0IHBsYW4gPSAoYXdhaXQgZW52LlVTRVJTLmdldChgcGxhbjoke2pvYi51c2VySWR9YCkpIHx8ICJmcmVlIjsKICAgICAgICBjb25zdCBjb25uZWN0ZWQgPSBhd2FpdCBjb3VudENvbm5lY3RlZChlbnYsIGpvYi51c2VySWQpOwogICAgICAgIGlmIChwbGFuICE9PSAicHJlbWl1bSIgJiYgY29ubmVjdGVkID4gRlJFRV9BUFBfTElNSVQpIHsKICAgICAgICAgIHJldHVybiBqc29uKHsgZXJyb3I6ICJGcmVlIHBsYW4gbGltaXQgcmVhY2hlZCDigJQgUHJlbWl1bSByZXF1aXJlZC4iIH0sIDQwMik7CiAgICAgICAgfQogICAgICAgIGNvbnN0IGlkID0gY3J5cHRvLnJhbmRvbVVVSUQoKTsKICAgICAgICBhd2FpdCBlbnYuUVVFVUUucHV0KGBqb2I6JHtpZH1gLCBKU09OLnN0cmluZ2lmeSh7IGlkLCBzdGF0dXM6ICJxdWV1ZWQiLCAuLi5qb2IgfSkpOwogICAgICAgIHJldHVybiBqc29uKHsgaWQsIHN0YXR1czogInF1ZXVlZCIgfSwgMjAxKTsKICAgICAgfQogICAgICBpZiAocGF0aCA9PT0gIi9hcGkvcXVldWUiICYmIHJlcXVlc3QubWV0aG9kID09PSAiR0VUIikgewogICAgICAgIGNvbnN0IHVzZXJJZCA9IHVybC5zZWFyY2hQYXJhbXMuZ2V0KCJ1c2VySWQiKTsKICAgICAgICBjb25zdCBsaXN0ID0gYXdhaXQgZW52LlFVRVVFLmxpc3QoeyBwcmVmaXg6ICJqb2I6IiB9KTsKICAgICAgICBjb25zdCBqb2JzID0gW107CiAgICAgICAgZm9yIChjb25zdCBrIG9mIGxpc3Qua2V5cykgewogICAgICAgICAgY29uc3QgaiA9IEpTT04ucGFyc2UoYXdhaXQgZW52LlFVRVVFLmdldChrLm5hbWUpKTsKICAgICAgICAgIGlmIChqLnVzZXJJZCA9PT0gdXNlcklkKSBqb2JzLnB1c2goaik7CiAgICAgICAgfQogICAgICAgIHJldHVybiBqc29uKHsgam9icyB9KTsKICAgICAgfQoKICAgICAgLy8gLS0tLS0tLS0tLSBTdHJpcGU6IGNyZWF0ZSBhIFByZW1pdW0gY2hlY2tvdXQgc2Vzc2lvbiAtLS0tLS0tLS0tCiAgICAgIGlmIChwYXRoID09PSAiL2FwaS9jaGVja291dCIgJiYgcmVxdWVzdC5tZXRob2QgPT09ICJQT1NUIikgewogICAgICAgIGNvbnN0IHsgdXNlcklkLCBzdWNjZXNzVXJsLCBjYW5jZWxVcmwgfSA9IGF3YWl0IHJlcXVlc3QuanNvbigpOwogICAgICAgIGNvbnN0IGJvZHkgPSBuZXcgVVJMU2VhcmNoUGFyYW1zKHsKICAgICAgICAgIG1vZGU6ICJzdWJzY3JpcHRpb24iLAogICAgICAgICAgImxpbmVfaXRlbXNbMF1bcHJpY2VdIjogZW52LlNUUklQRV9QUklDRV9JRCwKICAgICAgICAgICJsaW5lX2l0ZW1zWzBdW3F1YW50aXR5XSI6ICIxIiwKICAgICAgICAgIHN1Y2Nlc3NfdXJsOiBzdWNjZXNzVXJsLAogICAgICAgICAgY2FuY2VsX3VybDogY2FuY2VsVXJsLAogICAgICAgICAgY2xpZW50X3JlZmVyZW5jZV9pZDogdXNlcklkLAogICAgICAgIH0pOwogICAgICAgIGNvbnN0IHJlcyA9IGF3YWl0IGZldGNoKCJodHRwczovL2FwaS5zdHJpcGUuY29tL3YxL2NoZWNrb3V0L3Nlc3Npb25zIiwgewogICAgICAgICAgbWV0aG9kOiAiUE9TVCIsCiAgICAgICAgICBoZWFkZXJzOiB7CiAgICAgICAgICAgIEF1dGhvcml6YXRpb246IGBCZWFyZXIgJHtlbnYuU1RSSVBFX1NFQ1JFVF9LRVl9YCwKICAgICAgICAgICAgIkNvbnRlbnQtVHlwZSI6ICJhcHBsaWNhdGlvbi94LXd3dy1mb3JtLXVybGVuY29kZWQiLAogICAgICAgICAgfSwKICAgICAgICAgIGJvZHksCiAgICAgICAgfSk7CiAgICAgICAgY29uc3Qgc2Vzc2lvbiA9IGF3YWl0IHJlcy5qc29uKCk7CiAgICAgICAgaWYgKCFyZXMub2spIHJldHVybiBqc29uKHsgZXJyb3I6IHNlc3Npb24uZXJyb3I/Lm1lc3NhZ2UgfHwgIlN0cmlwZSBlcnJvciIgfSwgNTAyKTsKICAgICAgICByZXR1cm4ganNvbih7IHVybDogc2Vzc2lvbi51cmwgfSk7CiAgICAgIH0KCiAgICAgIC8vIC0tLS0tLS0tLS0gU3RyaXBlIHdlYmhvb2s6IHBheW1lbnQgc3VjY2VlZGVkIC0+IFByZW1pdW0gb24gLS0tLS0tLS0tLQogICAgICBpZiAocGF0aCA9PT0gIi9hcGkvc3RyaXBlL3dlYmhvb2siICYmIHJlcXVlc3QubWV0aG9kID09PSAiUE9TVCIpIHsKICAgICAgICAvLyBOT1RFOiB2ZXJpZnkgdGhlIFN0cmlwZS1TaWduYXR1cmUgaGVhZGVyIHdpdGggU1RSSVBFX1dFQkhPT0tfU0VDUkVUCiAgICAgICAgLy8gYmVmb3JlIHRydXN0aW5nIHRoZSBldmVudCBpbiBwcm9kdWN0aW9uLgogICAgICAgIGNvbnN0IGV2ZW50ID0gYXdhaXQgcmVxdWVzdC5qc29uKCk7CiAgICAgICAgaWYgKGV2ZW50LnR5cGUgPT09ICJjaGVja291dC5zZXNzaW9uLmNvbXBsZXRlZCIpIHsKICAgICAgICAgIGNvbnN0IHVzZXJJZCA9IGV2ZW50LmRhdGEub2JqZWN0LmNsaWVudF9yZWZlcmVuY2VfaWQ7CiAgICAgICAgICBpZiAodXNlcklkKSBhd2FpdCBlbnYuVVNFUlMucHV0KGBwbGFuOiR7dXNlcklkfWAsICJwcmVtaXVtIik7CiAgICAgICAgfQogICAgICAgIGlmIChldmVudC50eXBlID09PSAiY3VzdG9tZXIuc3Vic2NyaXB0aW9uLmRlbGV0ZWQiKSB7CiAgICAgICAgICAvLyBNYXAgdGhlIFN0cmlwZSBjdXN0b21lciBiYWNrIHRvIGEgdXNlcklkIGluIHlvdXIgb3duIHJlY29yZHMKICAgICAgICAgIC8vIGFuZCBkb3duZ3JhZGU6IGF3YWl0IGVudi5VU0VSUy5wdXQoYHBsYW46JHt1c2VySWR9YCwgImZyZWUiKTsKICAgICAgICB9CiAgICAgICAgcmV0dXJuIGpzb24oeyByZWNlaXZlZDogdHJ1ZSB9KTsKICAgICAgfQoKICAgICAgaWYgKHBhdGggPT09ICIvYXBpL2hlYWx0aCIpIHJldHVybiBqc29uKHsgb2s6IHRydWUsIHNlcnZpY2U6ICJ1cGxvYWRvbmNlLWFwaSIgfSk7CiAgICAgIHJldHVybiBqc29uKHsgZXJyb3I6ICJOb3QgZm91bmQiIH0sIDQwNCk7CiAgICB9IGNhdGNoIChlcnIpIHsKICAgICAgcmV0dXJuIGpzb24oeyBlcnJvcjogU3RyaW5nKGVyciAmJiBlcnIubWVzc2FnZSB8fCBlcnIpIH0sIDUwMCk7CiAgICB9CiAgfSwKCiAgLy8gLS0tLS0tLS0tLSBDcm9uOiBldmVyeSBtaW51dGUsIHB1Ymxpc2ggam9icyB3aG9zZSB0aW1lIGhhcyBjb21lIC0tLS0tLS0tLS0KICBhc3luYyBzY2hlZHVsZWQoZXZlbnQsIGVudiwgY3R4KSB7CiAgICBjdHgud2FpdFVudGlsKHByb2Nlc3NRdWV1ZShlbnYpKTsKICB9LAp9OwoKYXN5bmMgZnVuY3Rpb24gcHJvY2Vzc1F1ZXVlKGVudikgewogIGNvbnN0IG5vdyA9IERhdGUubm93KCk7CiAgY29uc3QgbGlzdCA9IGF3YWl0IGVudi5RVUVVRS5saXN0KHsgcHJlZml4OiAiam9iOiIgfSk7CiAgZm9yIChjb25zdCBrIG9mIGxpc3Qua2V5cykgewogICAgY29uc3Qgam9iID0gSlNPTi5wYXJzZShhd2FpdCBlbnYuUVVFVUUuZ2V0KGsubmFtZSkpOwogICAgaWYgKGpvYi5zdGF0dXMgIT09ICJxdWV1ZWQiKSBjb250aW51ZTsKICAgIGlmIChqb2IucHVibGlzaEF0ICYmIG5ldyBEYXRlKGpvYi5wdWJsaXNoQXQpLmdldFRpbWUoKSA+IG5vdykgY29udGludWU7IC8vIHNjaGVkdWxlZCwgbm90IGR1ZQogICAgam9iLnN0YXR1cyA9ICJwdWJsaXNoaW5nIjsKICAgIGF3YWl0IGVudi5RVUVVRS5wdXQoay5uYW1lLCBKU09OLnN0cmluZ2lmeShqb2IpKTsKICAgIHRyeSB7CiAgICAgIGNvbnN0IHJlc3VsdCA9IGF3YWl0IHB1Ymxpc2hUb1BsYXRmb3JtKGpvYi5wbGF0Zm9ybSwgam9iLCBlbnYpOwogICAgICBqb2Iuc3RhdHVzID0gInB1Ymxpc2hlZCI7CiAgICAgIGpvYi5yZXN1bHQgPSByZXN1bHQ7CiAgICB9IGNhdGNoIChlcnIpIHsKICAgICAgam9iLnN0YXR1cyA9ICJmYWlsZWQiOwogICAgICBqb2IuZXJyb3IgPSBTdHJpbmcoZXJyICYmIGVyci5tZXNzYWdlIHx8IGVycik7CiAgICB9CiAgICBhd2FpdCBlbnYuUVVFVUUucHV0KGsubmFtZSwgSlNPTi5zdHJpbmdpZnkoam9iKSk7CiAgfQp9CgovKioKICogUHVibGlzaCBvbmUgam9iIHRocm91Z2ggYSBwbGF0Zm9ybSdzIE9GRklDSUFMIEFQSS4KICogRWFjaCBicmFuY2ggcmVhZHMgdGhlIHVzZXIncyBzdG9yZWQgT0F1dGggdG9rZW4gYW5kIGNhbGxzIHRoZQogKiBwcm92aWRlcidzIHVwbG9hZCBlbmRwb2ludC4gRmlsbCBpbiB0aGUgdXBsb2FkIGNhbGwgZm9yIGVhY2gKICogcGxhdGZvcm0gYWZ0ZXIgeW91ciBkZXZlbG9wZXIgYXBwIGlzIGFwcHJvdmVkIOKAlCB0aGUgdG9rZW4KICogcGx1bWJpbmcsIHNjaGVkdWxpbmcgYW5kIHF1ZXVlaW5nIGFyb3VuZCBpdCBhcmUgYWxyZWFkeSBkb25lLgogKi8KYXN5bmMgZnVuY3Rpb24gcHVibGlzaFRvUGxhdGZvcm0ocGxhdGZvcm0sIGpvYiwgZW52KSB7CiAgY29uc3QgcmF3ID0gYXdhaXQgZW52LlRPS0VOUy5nZXQoYHRva2VuOiR7am9iLnVzZXJJZH06JHtwbGF0Zm9ybX1gKTsKICBpZiAoIXJhdykgdGhyb3cgbmV3IEVycm9yKGBObyBjb25uZWN0ZWQgJHtwbGF0Zm9ybX0gYWNjb3VudCBmb3IgdGhpcyB1c2VyYCk7CiAgY29uc3QgdG9rZW4gPSBKU09OLnBhcnNlKHJhdyk7CgogIHN3aXRjaCAocGxhdGZvcm0pIHsKICAgIGNhc2UgInlvdXR1YmUiOgogICAgICAvLyBZb3VUdWJlIERhdGEgQVBJIHYzIOKAlCB2aWRlb3MuaW5zZXJ0IChyZXN1bWFibGUgdXBsb2FkKToKICAgICAgLy8gUE9TVCBodHRwczovL3d3dy5nb29nbGVhcGlzLmNvbS91cGxvYWQveW91dHViZS92My92aWRlb3M/dXBsb2FkVHlwZT1yZXN1bWFibGUKICAgICAgLy8gSGVhZGVyczogQXV0aG9yaXphdGlvbjogQmVhcmVyIDx0b2tlbi5hY2Nlc3NfdG9rZW4+CiAgICAgIC8vIEJvZHkgKGluaXQpOiB7IHNuaXBwZXQ6IHsgdGl0bGUsIGRlc2NyaXB0aW9uIH0sIHN0YXR1czogeyBwcml2YWN5U3RhdHVzLCBwdWJsaXNoQXQgfSB9CiAgICAgIHRocm93IG5ldyBFcnJvcigiWW91VHViZSB1cGxvYWQgY2FsbCBub3QgZmlsbGVkIGluIHlldCDigJQgc2VlIERFUExPWS5tZCBzdGVwIDMiKTsKICAgIGNhc2UgImZhY2Vib29rIjoKICAgICAgLy8gR3JhcGggQVBJIOKAlCBQT1NUIC97cGFnZS1pZH0vdmlkZW9zIHdpdGggdGhlIHBhZ2UgYWNjZXNzIHRva2VuLAogICAgICAvLyBvciB0aGUgUmVlbHMgcHVibGlzaGluZyBmbG93IGZvciBjbGlwcyBvZiAz4oCTOTAgc2Vjb25kcy4KICAgICAgdGhyb3cgbmV3IEVycm9yKCJGYWNlYm9vayBwdWJsaXNoIGNhbGwgbm90IGZpbGxlZCBpbiB5ZXQg4oCUIHNlZSBERVBMT1kubWQgc3RlcCAzIik7CiAgICBjYXNlICJpbnN0YWdyYW0iOgogICAgICAvLyBJbnN0YWdyYW0gR3JhcGggQVBJIOKAlCBjcmVhdGUgYSBSRUVMUyBtZWRpYSBjb250YWluZXIsIHBvbGwgaXRzCiAgICAgIC8vIHN0YXR1cywgdGhlbiBtZWRpYV9wdWJsaXNoLiBDYXB0aW9uIGxpbWl0IDIsMjAwIGNoYXJzIC8gMzAgaGFzaHRhZ3MuCiAgICAgIHRocm93IG5ldyBFcnJvcigiSW5zdGFncmFtIHB1Ymxpc2ggY2FsbCBub3QgZmlsbGVkIGluIHlldCDigJQgc2VlIERFUExPWS5tZCBzdGVwIDMiKTsKICAgIGNhc2UgInRpa3RvayI6CiAgICAgIC8vIFRpa1RvayBDb250ZW50IFBvc3RpbmcgQVBJIOKAlCBQT1NUIC92Mi9wb3N0L3B1Ymxpc2gvdmlkZW8vaW5pdC8KICAgICAgLy8gd2l0aCB0aGUgdXNlcidzIGFjY2VzcyB0b2tlbiAocmVxdWlyZXMgQ29udGVudCBQb3N0aW5nIGFwcHJvdmFsKS4KICAgICAgdGhyb3cgbmV3IEVycm9yKCJUaWtUb2sgcHVibGlzaCBjYWxsIG5vdCBmaWxsZWQgaW4geWV0IOKAlCBzZWUgREVQTE9ZLm1kIHN0ZXAgMyIpOwogICAgZGVmYXVsdDoKICAgICAgdGhyb3cgbmV3IEVycm9yKGBVbmtub3duIHBsYXRmb3JtOiAke3BsYXRmb3JtfWApOwogIH0KfQoKZnVuY3Rpb24gb2F1dGhTdGFydChwcm92aWRlciwgdXJsLCBlbnYpIHsKICBjb25zdCBwbGF0Zm9ybSA9IHVybC5zZWFyY2hQYXJhbXMuZ2V0KCJwbGF0Zm9ybSIpCiAgICB8fCAocHJvdmlkZXIgPT09ICJnb29nbGUiID8gInlvdXR1YmUiIDogcHJvdmlkZXIgPT09ICJtZXRhIiA/ICJmYWNlYm9vayIgOiAidGlrdG9rIik7CiAgY29uc3QgdXNlcklkID0gdXJsLnNlYXJjaFBhcmFtcy5nZXQoInVzZXJJZCIpIHx8ICJ3ZWItdXNlciI7CiAgY29uc3QgcmV0ID0gdXJsLnNlYXJjaFBhcmFtcy5nZXQoInJldHVybiIpIHx8ICIiOwogIC8vIFN0YXRlIGNhcnJpZXMgdGhlIHVzZXIgaWQsIHRoZSBwYWdlIHRvIHJldHVybiB0bywgYW5kIHRoZSBwbGF0Zm9ybSB0aGUKICAvLyB1c2VyIGNsaWNrZWQg4oCUIGJhc2U2NHVybC1lbmNvZGVkIEpTT04sIHZlcmlmaWVkIGFnYWluIGF0IHRoZSBjYWxsYmFjay4KICBjb25zdCBzdGF0ZSA9IGJ0b2EoSlNPTi5zdHJpbmdpZnkoeyB1OiB1c2VySWQsIHI6IHJldCwgcDogcGxhdGZvcm0gfSkpCiAgICAucmVwbGFjZSgvXCsvZywgIi0iKS5yZXBsYWNlKC9cLy9nLCAiXyIpLnJlcGxhY2UoLz0rJC8sICIiKTsKICBjb25zdCByZWRpcmVjdFVyaSA9IGAke3VybC5vcmlnaW59L2F1dGgvJHtwcm92aWRlcn0vY2FsbGJhY2tgOwogIGxldCBhdXRoVXJsOwogIGlmIChwcm92aWRlciA9PT0gImdvb2dsZSIpIHsKICAgIGF1dGhVcmwgPSAiaHR0cHM6Ly9hY2NvdW50cy5nb29nbGUuY29tL28vb2F1dGgyL3YyL2F1dGg/IiArIG5ldyBVUkxTZWFyY2hQYXJhbXMoewogICAgICBjbGllbnRfaWQ6IGVudi5HT09HTEVfQ0xJRU5UX0lELAogICAgICByZWRpcmVjdF91cmk6IHJlZGlyZWN0VXJpLAogICAgICByZXNwb25zZV90eXBlOiAiY29kZSIsCiAgICAgIHNjb3BlOiAiaHR0cHM6Ly93d3cuZ29vZ2xlYXBpcy5jb20vYXV0aC95b3V0dWJlLnVwbG9hZCBodHRwczovL3d3dy5nb29nbGVhcGlzLmNvbS9hdXRoL3lvdXR1YmUucmVhZG9ubHkiLAogICAgICBhY2Nlc3NfdHlwZTogIm9mZmxpbmUiLAogICAgICBwcm9tcHQ6ICJjb25zZW50IiwKICAgICAgc3RhdGUsCiAgICB9KTsKICB9IGVsc2UgaWYgKHByb3ZpZGVyID09PSAibWV0YSIpIHsKICAgIGF1dGhVcmwgPSAiaHR0cHM6Ly93d3cuZmFjZWJvb2suY29tL3YxOS4wL2RpYWxvZy9vYXV0aD8iICsgbmV3IFVSTFNlYXJjaFBhcmFtcyh7CiAgICAgIGNsaWVudF9pZDogZW52Lk1FVEFfQVBQX0lELAogICAgICByZWRpcmVjdF91cmk6IHJlZGlyZWN0VXJpLAogICAgICByZXNwb25zZV90eXBlOiAiY29kZSIsCiAgICAgIHNjb3BlOiAicGFnZXNfbWFuYWdlX3Bvc3RzLHBhZ2VzX3JlYWRfZW5nYWdlbWVudCxpbnN0YWdyYW1fYmFzaWMsaW5zdGFncmFtX2NvbnRlbnRfcHVibGlzaCIsCiAgICAgIHN0YXRlLAogICAgfSk7CiAgfSBlbHNlIHsKICAgIGF1dGhVcmwgPSAiaHR0cHM6Ly93d3cudGlrdG9rLmNvbS92Mi9hdXRoL2F1dGhvcml6ZS8/IiArIG5ldyBVUkxTZWFyY2hQYXJhbXMoewogICAgICBjbGllbnRfa2V5OiBlbnYuVElLVE9LX0NMSUVOVF9LRVksCiAgICAgIHJlZGlyZWN0X3VyaTogcmVkaXJlY3RVcmksCiAgICAgIHJlc3BvbnNlX3R5cGU6ICJjb2RlIiwKICAgICAgc2NvcGU6ICJ1c2VyLmluZm8uYmFzaWMsdmlkZW8ucHVibGlzaCIsCiAgICAgIHN0YXRlLAogICAgfSk7CiAgfQogIHJldHVybiBSZXNwb25zZS5yZWRpcmVjdChhdXRoVXJsLCAzMDIpOwp9Cgphc3luYyBmdW5jdGlvbiBoYW5kbGVPQXV0aENhbGxiYWNrKHByb3ZpZGVyLCB1cmwsIGVudikgewogIGNvbnN0IGNvZGUgPSB1cmwuc2VhcmNoUGFyYW1zLmdldCgiY29kZSIpOwogIC8vIFN0YXRlIHdhcyBlbmNvZGVkIGJ5IG9hdXRoU3RhcnQ7IGZhbGwgYmFjayB0byB0cmVhdGluZyBpdCBhcyBhIGJhcmUgdXNlciBpZC4KICBsZXQgdXNlcklkID0gdXJsLnNlYXJjaFBhcmFtcy5nZXQoInN0YXRlIik7CiAgbGV0IHJldHVyblVybCA9ICIiLCByZXFQbGF0Zm9ybSA9ICIiOwogIHRyeSB7CiAgICBjb25zdCBzID0gSlNPTi5wYXJzZShhdG9iKFN0cmluZyh1c2VySWQpLnJlcGxhY2UoLy0vZywgIisiKS5yZXBsYWNlKC9fL2csICIvIikpKTsKICAgIGlmIChzICYmIHMudSkgeyB1c2VySWQgPSBzLnU7IHJldHVyblVybCA9IHMuciB8fCAiIjsgcmVxUGxhdGZvcm0gPSBzLnAgfHwgIiI7IH0KICB9IGNhdGNoIChlKSB7IC8qIHBsYWluIHVzZXItaWQgc3RhdGUgKi8gfQogIGlmICghY29kZSB8fCAhdXNlcklkKSByZXR1cm4ganNvbih7IGVycm9yOiAiTWlzc2luZyBjb2RlIG9yIHN0YXRlIiB9LCA0MDApOwoKICBjb25zdCB0b2tlblVybHMgPSB7CiAgICBnb29nbGU6ICJodHRwczovL29hdXRoMi5nb29nbGVhcGlzLmNvbS90b2tlbiIsCiAgICBtZXRhOiAiaHR0cHM6Ly9ncmFwaC5mYWNlYm9vay5jb20vdjE5LjAvb2F1dGgvYWNjZXNzX3Rva2VuIiwKICAgIHRpa3RvazogImh0dHBzOi8vb3Blbi50aWt0b2thcGlzLmNvbS92Mi9vYXV0aC90b2tlbi8iLAogIH07CiAgY29uc3QgY3JlZHMgPSB7CiAgICBnb29nbGU6IFtlbnYuR09PR0xFX0NMSUVOVF9JRCwgZW52LkdPT0dMRV9DTElFTlRfU0VDUkVUXSwKICAgIG1ldGE6IFtlbnYuTUVUQV9BUFBfSUQsIGVudi5NRVRBX0FQUF9TRUNSRVRdLAogICAgdGlrdG9rOiBbZW52LlRJS1RPS19DTElFTlRfS0VZLCBlbnYuVElLVE9LX0NMSUVOVF9TRUNSRVRdLAogIH1bcHJvdmlkZXJdOwogIGlmICghY3JlZHMpIHJldHVybiBqc29uKHsgZXJyb3I6IGBVbmtub3duIHByb3ZpZGVyOiAke3Byb3ZpZGVyfWAgfSwgNDAwKTsKCiAgY29uc3QgcmVkaXJlY3RVcmkgPSBgJHt1cmwub3JpZ2lufS9hdXRoLyR7cHJvdmlkZXJ9L2NhbGxiYWNrYDsKICBjb25zdCB0b2tlblBhcmFtcyA9IHsKICAgIGNvZGUsCiAgICBjbGllbnRfc2VjcmV0OiBjcmVkc1sxXSwKICAgIHJlZGlyZWN0X3VyaTogcmVkaXJlY3RVcmksCiAgICBncmFudF90eXBlOiAiYXV0aG9yaXphdGlvbl9jb2RlIiwKICB9OwogIC8vIFRpa1RvaydzIHRva2VuIGVuZHBvaW50IGV4cGVjdHMgY2xpZW50X2tleTsgR29vZ2xlIGFuZCBNZXRhIGV4cGVjdCBjbGllbnRfaWQuCiAgaWYgKHByb3ZpZGVyID09PSAidGlrdG9rIikgdG9rZW5QYXJhbXMuY2xpZW50X2tleSA9IGNyZWRzWzBdOwogIGVsc2UgdG9rZW5QYXJhbXMuY2xpZW50X2lkID0gY3JlZHNbMF07CiAgY29uc3QgcmVzID0gYXdhaXQgZmV0Y2godG9rZW5VcmxzW3Byb3ZpZGVyXSwgewogICAgbWV0aG9kOiAiUE9TVCIsCiAgICBoZWFkZXJzOiB7ICJDb250ZW50LVR5cGUiOiAiYXBwbGljYXRpb24veC13d3ctZm9ybS11cmxlbmNvZGVkIiB9LAogICAgYm9keTogbmV3IFVSTFNlYXJjaFBhcmFtcyh0b2tlblBhcmFtcyksCiAgfSk7CiAgY29uc3QgdG9rZW4gPSBhd2FpdCByZXMuanNvbigpOwogIGlmICghcmVzLm9rKSByZXR1cm4ganNvbih7IGVycm9yOiAiVG9rZW4gZXhjaGFuZ2UgZmFpbGVkIiwgZGV0YWlsOiB0b2tlbiB9LCA1MDIpOwoKICBjb25zdCBwbGF0Zm9ybSA9IHByb3ZpZGVyID09PSAiZ29vZ2xlIiA/ICJ5b3V0dWJlIiA6IHByb3ZpZGVyID09PSAibWV0YSIgPyAiZmFjZWJvb2siIDogInRpa3RvayI7CiAgY29uc3Qgc2F2ZWQgPSBKU09OLnN0cmluZ2lmeSh7IC4uLnRva2VuLCBzYXZlZEF0OiBEYXRlLm5vdygpIH0pOwogIGF3YWl0IGVudi5UT0tFTlMucHV0KGB0b2tlbjoke3VzZXJJZH06JHtwbGF0Zm9ybX1gLCBzYXZlZCk7CiAgLy8gTWV0YSBhbHNvIHBvd2VycyBJbnN0YWdyYW0g4oCUIGtlZXAgdGhlIHNhbWUgdG9rZW4gcmVhY2hhYmxlIGZvciBpdC4KICBpZiAocmVxUGxhdGZvcm0gJiYgcmVxUGxhdGZvcm0gIT09IHBsYXRmb3JtKSB7CiAgICBhd2FpdCBlbnYuVE9LRU5TLnB1dChgdG9rZW46JHt1c2VySWR9OiR7cmVxUGxhdGZvcm19YCwgc2F2ZWQpOwogIH0KICAvLyBTZW5kIHRoZSB1c2VyIGJhY2sgdG8gdGhlIHdlYnNpdGUsIHdoaWNoIHJlLXJlYWRzIGNvbm5lY3Rpb24gc3RhdHVzLgogIGNvbnN0IGJhY2sgPSByZXFQbGF0Zm9ybSB8fCBwbGF0Zm9ybTsKICBpZiAocmV0dXJuVXJsKSB7CiAgICByZXR1cm4gUmVzcG9uc2UucmVkaXJlY3QocmV0dXJuVXJsICsgKHJldHVyblVybC5pbmNsdWRlcygiPyIpID8gIiYiIDogIj8iKSArICJjb25uZWN0ZWQ9IiArIGJhY2ssIDMwMik7CiAgfQogIHJldHVybiBSZXNwb25zZS5yZWRpcmVjdChgJHt1cmwub3JpZ2lufS8/Y29ubmVjdGVkPSR7YmFja31gLCAzMDIpOwp9Cgphc3luYyBmdW5jdGlvbiBjb3VudENvbm5lY3RlZChlbnYsIHVzZXJJZCkgewogIGNvbnN0IGxpc3QgPSBhd2FpdCBlbnYuVE9LRU5TLmxpc3QoeyBwcmVmaXg6IGB0b2tlbjoke3VzZXJJZH06YCB9KTsKICByZXR1cm4gbGlzdC5rZXlzLmxlbmd0aDsKfQoKZnVuY3Rpb24ganNvbihvYmosIHN0YXR1cyA9IDIwMCkgewogIHJldHVybiBjb3JzKG5ldyBSZXNwb25zZShKU09OLnN0cmluZ2lmeShvYmopLCB7CiAgICBzdGF0dXMsCiAgICBoZWFkZXJzOiB7ICJDb250ZW50LVR5cGUiOiAiYXBwbGljYXRpb24vanNvbiIgfSwKICB9KSk7Cn0KZnVuY3Rpb24gY29ycyhyZXMpIHsKICByZXMuaGVhZGVycy5zZXQoIkFjY2Vzcy1Db250cm9sLUFsbG93LU9yaWdpbiIsICIqIik7CiAgcmVzLmhlYWRlcnMuc2V0KCJBY2Nlc3MtQ29udHJvbC1BbGxvdy1NZXRob2RzIiwgIkdFVCwgUE9TVCwgT1BUSU9OUyIpOwogIHJlcy5oZWFkZXJzLnNldCgiQWNjZXNzLUNvbnRyb2wtQWxsb3ctSGVhZGVycyIsICJDb250ZW50LVR5cGUsIEF1dGhvcml6YXRpb24iKTsKICByZXR1cm4gcmVzOwp9Cg==" download>↓ cloudflare-worker.js</a>
+                <a class="dl-btn" href="data:application/octet-stream;base64,IyBVcGxvYWRPbmNlIOKAlCBBdXRvbWF0aW9uIEFQSSAoQ2xvdWRmbGFyZSBXb3JrZXIpCiMgQ29weSB0aGlzIGZpbGUgbmV4dCB0byBjbG91ZGZsYXJlLXdvcmtlci5qcywgZmlsbCBpbiB5b3VyIEtWIG5hbWVzcGFjZQojIGlkcyAoc3RlcCAyIG9mIERFUExPWS5tZCksIHRoZW4gcnVuOiAgd3JhbmdsZXIgZGVwbG95CgpuYW1lID0gInVwbG9hZG9uY2UtYXBpIgptYWluID0gImNsb3VkZmxhcmUtd29ya2VyLmpzIgpjb21wYXRpYmlsaXR5X2RhdGUgPSAiMjAyNC0xMS0wMSIKCiMgV2FrZXMgdGhlIFdvcmtlciBldmVyeSBtaW51dGUgdG8gcHVibGlzaCBzY2hlZHVsZWQgam9icyB3aG9zZSB0aW1lIGhhcyBjb21lLgpbdHJpZ2dlcnNdCmNyb25zID0gWyIqICogKiAqICoiXQoKIyBPQXV0aCB0b2tlbnMgcGVyIHVzZXIgKyBwbGF0Zm9ybSAgKHdyYW5nbGVyIGt2IG5hbWVzcGFjZSBjcmVhdGUgVE9LRU5TKQpbW2t2X25hbWVzcGFjZXNdXQpiaW5kaW5nID0gIlRPS0VOUyIKaWQgPSAiUkVQTEFDRV9XSVRIX1lPVVJfVE9LRU5TX0tWX0lEIgoKIyBQdWJsaXNoIHF1ZXVlICAod3JhbmdsZXIga3YgbmFtZXNwYWNlIGNyZWF0ZSBRVUVVRSkKW1trdl9uYW1lc3BhY2VzXV0KYmluZGluZyA9ICJRVUVVRSIKaWQgPSAiUkVQTEFDRV9XSVRIX1lPVVJfUVVFVUVfS1ZfSUQiCgojIFBsYW4gc3RhdHVzIHBlciB1c2VyIOKAlCBmcmVlIC8gcHJlbWl1bSAgKHdyYW5nbGVyIGt2IG5hbWVzcGFjZSBjcmVhdGUgVVNFUlMpCltba3ZfbmFtZXNwYWNlc11dCmJpbmRpbmcgPSAiVVNFUlMiCmlkID0gIlJFUExBQ0VfV0lUSF9ZT1VSX1VTRVJTX0tWX0lEIgoKIyBTZWNyZXRzIGFyZSBOT1Qgc3RvcmVkIGhlcmUuIFNldCBlYWNoIG9uZSB3aXRoOgojICAgd3JhbmdsZXIgc2VjcmV0IHB1dCBHT09HTEVfQ0xJRU5UX0lECiMgICB3cmFuZ2xlciBzZWNyZXQgcHV0IEdPT0dMRV9DTElFTlRfU0VDUkVUCiMgICB3cmFuZ2xlciBzZWNyZXQgcHV0IE1FVEFfQVBQX0lECiMgICB3cmFuZ2xlciBzZWNyZXQgcHV0IE1FVEFfQVBQX1NFQ1JFVAojICAgd3JhbmdsZXIgc2VjcmV0IHB1dCBUSUtUT0tfQ0xJRU5UX0tFWQojICAgd3JhbmdsZXIgc2VjcmV0IHB1dCBUSUtUT0tfQ0xJRU5UX1NFQ1JFVAojICAgd3JhbmdsZXIgc2VjcmV0IHB1dCBTVFJJUEVfU0VDUkVUX0tFWQojICAgd3JhbmdsZXIgc2VjcmV0IHB1dCBTVFJJUEVfV0VCSE9PS19TRUNSRVQKIyAgIHdyYW5nbGVyIHNlY3JldCBwdXQgU1RSSVBFX1BSSUNFX0lECg==" download>↓ wrangler.toml</a>
+                <a class="dl-btn" href="data:application/octet-stream;base64,IyBVcGxvYWRPbmNlIOKAlCBEZXBsb3kgR3VpZGUKCkV2ZXJ5dGhpbmcgaGVyZSBydW5zIG9uICoqeW91ciBvd24gYWNjb3VudHMqKjogeW91ciBkb21haW4sIHlvdXIgQ2xvdWRmbGFyZQphY2NvdW50LCB5b3VyIGRldmVsb3BlciBhcHBzLCB5b3VyIFN0cmlwZSBhY2NvdW50LiBOb3RoaW5nIGlzIHNoYXJlZCB3aXRoCmFueW9uZSBlbHNlJ3MgZGVwbG95bWVudC4KCiMjIDEuIEhvc3QgdGhlIHdlYnNpdGUKCjEuIFB1dCBgaW5kZXguaHRtbGAgYW5kIHRoZSBgYXNzZXRzL2AgZm9sZGVyIGluIGEgR2l0SHViIHJlcG9zaXRvcnkuCjIuIEhvc3QgaXQgYW55d2hlcmUgc3RhdGljOiBHaXRIdWIgUGFnZXMsIE5ldGxpZnksIFZlcmNlbCwgb3IgQ2xvdWRmbGFyZSBQYWdlcy4KMy4gSW4geW91ciBob3N0J3Mgc2V0dGluZ3MsIGFkZCB5b3VyIGN1c3RvbSBkb21haW4gKGZvciBleGFtcGxlCiAgIGBsb2dlYWNoaS5vcmdgKSBhbmQgY3JlYXRlIHRoZSBETlMgcmVjb3JkcyBpdCBzaG93cyB5b3UgYXQgeW91cgogICByZWdpc3RyYXIuCgojIyAyLiBEZXBsb3kgdGhlIGF1dG9tYXRpb24gQVBJIChDbG91ZGZsYXJlIFdvcmtlcnMpCgoxLiBJbnN0YWxsIFdyYW5nbGVyOiBgbnBtIGluc3RhbGwgLWcgd3JhbmdsZXJgLCB0aGVuIGB3cmFuZ2xlciBsb2dpbmAuCjIuIENyZWF0ZSB0aGUgdGhyZWUgS1YgbmFtZXNwYWNlczoKICAgLSBgd3JhbmdsZXIga3YgbmFtZXNwYWNlIGNyZWF0ZSBUT0tFTlNgCiAgIC0gYHdyYW5nbGVyIGt2IG5hbWVzcGFjZSBjcmVhdGUgUVVFVUVgCiAgIC0gYHdyYW5nbGVyIGt2IG5hbWVzcGFjZSBjcmVhdGUgVVNFUlNgCjMuIENvcHkgdGhlIHRocmVlIG5hbWVzcGFjZSBpZHMgaW50byBgd3JhbmdsZXIudG9tbGAgKHRoZXkgYXJlIG1hcmtlZAogICBgUkVQTEFDRV9XSVRIXy4uLmApLgo0LiBBZGQgeW91ciBwbGF0Zm9ybSBzZWNyZXRzIChzZWUgc3RlcCAzIGZvciB3aGVyZSBlYWNoIGNvbWVzIGZyb20pOgogICBgd3JhbmdsZXIgc2VjcmV0IHB1dCBHT09HTEVfQ0xJRU5UX0lEYCwgYW5kIHRoZSByZXN0IGxpc3RlZCBhdCB0aGUKICAgYm90dG9tIG9mIGB3cmFuZ2xlci50b21sYC4KNS4gUnVuIGB3cmFuZ2xlciBkZXBsb3lgLiBZb3UgZ2V0IGEgVVJMIGxpa2UKICAgYGh0dHBzOi8vdXBsb2Fkb25jZS1hcGkuPHlvdXItYWNjb3VudD4ud29ya2Vycy5kZXZgIOKAlCBvciBhdHRhY2ggeW91cgogICBvd24gc3ViZG9tYWluLCBlLmcuIGBhcGkueW91cmRvbWFpbi5jb21gLCBpbiB0aGUgV29ya2VyJ3Mgc2V0dGluZ3MuCjYuIEluIGBpbmRleC5odG1sYCwgc2V0IGBXT1JLRVJfQVBJX1VSTGAgKHRvcCBvZiB0aGUgYDxzY3JpcHQ+YCkgdG8gdGhhdAogICBVUkwuIFRoZSB3ZWJzaXRlJ3MgcXVldWUsIGNvbm5lY3QgY2FsbGJhY2tzIGFuZCBjaGVja291dCBidXR0b24gYWxsCiAgIHRhbGsgdG8gaXQgZnJvbSB0aGVyZS4KCiMjIDMuIFJlZ2lzdGVyIHRoZSBwbGF0Zm9ybSBkZXZlbG9wZXIgYXBwcwoKLSAqKkdvb2dsZSAvIFlvdVR1YmUqKiDigJQgR29vZ2xlIENsb3VkIENvbnNvbGUg4oaSIGNyZWF0ZSBhIHByb2plY3Qg4oaSIGVuYWJsZQogICoqWW91VHViZSBEYXRhIEFQSSB2MyoqIOKGkiBjcmVhdGUgYW4gKipPQXV0aCBjbGllbnQgKFdlYikqKi4gQWRkIHRoZQogIHJlZGlyZWN0IFVSSSBgaHR0cHM6Ly88eW91ci13b3JrZXItZG9tYWluPi9hdXRoL2dvb2dsZS9jYWxsYmFja2AuCiAgQ2xpZW50IElEICsgc2VjcmV0IGJlY29tZSBgR09PR0xFX0NMSUVOVF9JRGAgLyBgR09PR0xFX0NMSUVOVF9TRUNSRVRgLgotICoqTWV0YSAvIEZhY2Vib29rICsgSW5zdGFncmFtKiog4oCUIGRldmVsb3BlcnMuZmFjZWJvb2suY29tIOKGkiBjcmVhdGUgYW4KICBhcHAg4oaSIGFkZCB0aGUgRmFjZWJvb2sgTG9naW4gcHJvZHVjdCDihpIgYWRkIHRoZSByZWRpcmVjdCBVUkkKICBgaHR0cHM6Ly88eW91ci13b3JrZXItZG9tYWluPi9hdXRoL21ldGEvY2FsbGJhY2tgLiBBcHAgSUQgKyBzZWNyZXQKICBiZWNvbWUgYE1FVEFfQVBQX0lEYCAvIGBNRVRBX0FQUF9TRUNSRVRgLiBQdWJsaXNoaW5nIHBlcm1pc3Npb25zIG5lZWQKICBNZXRhICoqYXBwIHJldmlldyoqIGJlZm9yZSByZWFsIHVzZXJzIGNhbiBwb3N0LgotICoqVGlrVG9rKiog4oCUIGRldmVsb3BlcnMudGlrdG9rLmNvbSDihpIgY3JlYXRlIGFuIGFwcCDihpIgZW5hYmxlIHRoZQogICoqQ29udGVudCBQb3N0aW5nIEFQSSoqIGFuZCByZXF1ZXN0IGFwcHJvdmFsIOKGkiBhZGQgdGhlIHJlZGlyZWN0IFVSSQogIGBodHRwczovLzx5b3VyLXdvcmtlci1kb21haW4+L2F1dGgvdGlrdG9rL2NhbGxiYWNrYC4gQ2xpZW50IGtleSArCiAgc2VjcmV0IGJlY29tZSBgVElLVE9LX0NMSUVOVF9LRVlgIC8gYFRJS1RPS19DTElFTlRfU0VDUkVUYC4KLSBBZnRlciBhbiBhcHAgaXMgYXBwcm92ZWQsIGZpbGwgaW4gdGhhdCBwbGF0Zm9ybSdzIHVwbG9hZCBjYWxsIGluc2lkZQogIGBwdWJsaXNoVG9QbGF0Zm9ybSgpYCBpbiBgY2xvdWRmbGFyZS13b3JrZXIuanNgIChlYWNoIGJyYW5jaCBuYW1lcyB0aGUKICBleGFjdCBvZmZpY2lhbCBlbmRwb2ludCkgYW5kIHJ1biBgd3JhbmdsZXIgZGVwbG95YCBhZ2Fpbi4KCiMjIDQuIENvbm5lY3QgeW91ciBTdHJpcGUgYWNjb3VudCAoUHJlbWl1bSBwYXltZW50cykKClRoZSBmcmVlIHBsYW4gaW5jbHVkZXMgdXAgdG8gKiozIGNvbm5lY3RlZCBhcHBzKiogKHRoZSBsaW1pdCBpcyB0aGUKYEZSRUVfQVBQX0xJTUlUYCBjb25zdGFudCBpbiBib3RoIGBpbmRleC5odG1sYCBhbmQgdGhlIFdvcmtlciDigJQgY2hhbmdlCml0IGluIGJvdGggcGxhY2VzIGlmIHlvdSBldmVyIHdhbnQgYSBkaWZmZXJlbnQgbnVtYmVyKS4gUHJlbWl1bSB1bmxvY2tzCnVubGltaXRlZCBjb25uZWN0aW9ucywgcGFpZCB0aHJvdWdoICoqeW91ciBvd24qKiBTdHJpcGUgYWNjb3VudDoKCjEuIENyZWF0ZSAvIHNpZ24gaW4gdG8geW91ciBTdHJpcGUgYWNjb3VudCBhdCBkYXNoYm9hcmQuc3RyaXBlLmNvbS4KMi4gQ3JlYXRlIGEgKipQcm9kdWN0KiogbmFtZWQgZS5nLiAiVXBsb2FkT25jZSBQcmVtaXVtIiB3aXRoIGEgcmVjdXJyaW5nCiAgICoqUHJpY2UqKiAobW9udGhseSkuIENvcHkgdGhlIHByaWNlIGlkIChgcHJpY2VfLi4uYCkg4oaSCiAgIGB3cmFuZ2xlciBzZWNyZXQgcHV0IFNUUklQRV9QUklDRV9JRGAuCjMuIENvcHkgeW91ciAqKlNlY3JldCBrZXkqKiAoYHNrX2xpdmVfLi4uYCwgZnJvbSBEZXZlbG9wZXJzIOKGkiBBUEkga2V5cykg4oaSCiAgIGB3cmFuZ2xlciBzZWNyZXQgcHV0IFNUUklQRV9TRUNSRVRfS0VZYC4KNC4gQWRkIGEgd2ViaG9vayAoRGV2ZWxvcGVycyDihpIgV2ViaG9va3MpIHBvaW50aW5nIGF0CiAgIGBodHRwczovLzx5b3VyLXdvcmtlci1kb21haW4+L2FwaS9zdHJpcGUvd2ViaG9va2AsIHN1YnNjcmliZWQgdG8KICAgYGNoZWNrb3V0LnNlc3Npb24uY29tcGxldGVkYCAoYW5kIGBjdXN0b21lci5zdWJzY3JpcHRpb24uZGVsZXRlZGApLgogICBDb3B5IGl0cyBzaWduaW5nIHNlY3JldCAoYHdoc2VjXy4uLmApIOKGkgogICBgd3JhbmdsZXIgc2VjcmV0IHB1dCBTVFJJUEVfV0VCSE9PS19TRUNSRVRgLgo1LiBJbiBgaW5kZXguaHRtbGAsIHNldCBgU1RSSVBFX1BVQkxJU0hBQkxFX0tFWWAgKHRvcCBvZiB0aGUgYDxzY3JpcHQ+YCkKICAgdG8geW91ciAqKlB1Ymxpc2hhYmxlIGtleSoqIChgcGtfbGl2ZV8uLi5gKS4KCkZyb20gdGhlbiBvbiwgdGhlIHdlYnNpdGUncyAiVXBncmFkZSB0byBQcmVtaXVtIiBidXR0b24gYXNrcyB0aGUgV29ya2VyCmZvciBhIFN0cmlwZSBDaGVja291dCBzZXNzaW9uLCB0aGUgdXNlciBwYXlzIG9uIFN0cmlwZSdzIG93biBwYWdlLCBhbmQKdGhlIHdlYmhvb2sgZmxpcHMgdGhlaXIgcGxhbiB0byBQcmVtaXVtIGF1dG9tYXRpY2FsbHkuCgojIyBBUEkgcmVmZXJlbmNlIChXb3JrZXIgZW5kcG9pbnRzKQoKfCBFbmRwb2ludCB8IFdoYXQgaXQgZG9lcyB8CnwgLS0tIHwgLS0tIHwKfCBgR0VUICAvYXBpL2hlYWx0aGAgfCBMaXZlbmVzcyBjaGVjayB8CnwgYEdFVCAgL2F1dGgvZ29vZ2xlXHxtZXRhXHx0aWt0b2svc3RhcnRgIHwgU2VuZHMgdGhlIHVzZXIgdG8gdGhlIHByb3ZpZGVyJ3Mgb2ZmaWNpYWwgc2lnbi1pbiAoYXV0aG9yaXplIFVSTCB3aXRoIHNjb3BlcyArIGVuY29kZWQgc3RhdGUpIHwKfCBgR0VUICAvYXV0aC9nb29nbGUvY2FsbGJhY2tgIHwgR29vZ2xlIE9BdXRoIHJlZGlyZWN0IHRhcmdldCDigJQgc3RvcmVzIHRoZSBZb3VUdWJlIHRva2VuIHwKfCBgR0VUICAvYXV0aC9tZXRhL2NhbGxiYWNrYCB8IE1ldGEgT0F1dGggcmVkaXJlY3QgdGFyZ2V0IOKAlCBzdG9yZXMgdGhlIEZhY2Vib29rIHRva2VuIHwKfCBgR0VUICAvYXV0aC90aWt0b2svY2FsbGJhY2tgIHwgVGlrVG9rIE9BdXRoIHJlZGlyZWN0IHRhcmdldCDigJQgc3RvcmVzIHRoZSB0b2tlbiB8CnwgYFBPU1QgL2FwaS9xdWV1ZWAgfCBBZGQgYSBwdWJsaXNoIGpvYiAoYm9keTogdXNlcklkLCBwbGF0Zm9ybSwgdGl0bGUsIGNhcHRpb24sIGZpbGVSZWYsIHB1Ymxpc2hBdCkgfAp8IGBHRVQgIC9hcGkvcXVldWU/dXNlcklkPS4uLmAgfCBMaXN0IGEgdXNlcidzIGpvYnMgYW5kIHN0YXR1c2VzIHwKfCBgUE9TVCAvYXBpL2NoZWNrb3V0YCB8IENyZWF0ZSBhIFN0cmlwZSBDaGVja291dCBzZXNzaW9uIGZvciBQcmVtaXVtIHwKfCBgUE9TVCAvYXBpL3N0cmlwZS93ZWJob29rYCB8IFN0cmlwZSBldmVudHMg4oCUIGFjdGl2YXRlcyBQcmVtaXVtIG9uIHBheW1lbnQgfAp8IENyb24gYCogKiAqICogKmAgfCBFdmVyeSBtaW51dGU6IHB1Ymxpc2hlcyBxdWV1ZWQgam9icyB3aG9zZSBzY2hlZHVsZWQgdGltZSBoYXMgYXJyaXZlZCB8Cg==" download>↓ DEPLOY.md — full guide</a>
+              </div>
+            </div>
+            <div class="dcard">
+              <h3>Payments — connect your Stripe account here</h3>
+              <p>Premium payments run through the <b>site owner's own Stripe account</b> — money goes to the owner, never to a third party. Connect it once:</p>
+              <ol>
+                <li>Sign in at <b>dashboard.stripe.com</b> and create a <b>Product</b> "UploadOnce Premium" with a recurring <b>Price</b>.</li>
+                <li>In the Worker, set <code>STRIPE_PRICE_ID</code> to that price id (<code>price_…</code>) and <code>STRIPE_SECRET_KEY</code> to your secret key (<code>sk_live_…</code>).</li>
+                <li>Add a Stripe <b>webhook</b> for <code>checkout.session.completed</code> pointing at <code>https://&lt;your-worker&gt;/api/stripe/webhook</code>; set its signing secret as <code>STRIPE_WEBHOOK_SECRET</code>.</li>
+                <li>In this page's script config, set <code>STRIPE_PUBLISHABLE_KEY</code> to your publishable key (<code>pk_live_…</code>).</li>
+              </ol>
+              <p style="margin-top:10px;">The Upgrade button then sends users to Stripe Checkout, and the webhook turns Premium on automatically after payment.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap foot">
+        <span>© 2026 UploadOnce — one video, every platform.</span>
+        <nav aria-label="Footer">
+          <a href="#app">Publisher</a>
+          <a href="#limits">Platform limits</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#how">How it works</a>
+          <a href="#deploy">Self-host</a>
+        </nav>
+      </div>
+    </footer>
+
+    <!-- Connect modal -->
+    <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal">
+        <div class="mhead">
+          <span class="picon" id="modal-icon"></span>
+          <h3 id="modal-title">Connect</h3>
+          <button class="x" id="modal-close" type="button" aria-label="Close">✕</button>
+        </div>
+        <p id="modal-intro"></p>
+        <div class="domain-chip"><span class="lock">https</span><span id="modal-domain"></span></div>
+        <ol class="msteps" id="modal-steps">
+          <li data-s="1"><span class="mn">1</span><div><b>Open the official sign-in</b><span id="modal-step1">You'll be taken to the provider's own page — this site never sees your password.</span></div></li>
+          <li data-s="2"><span class="mn">2</span><div><b>Sign in and approve access</b><span>Use your normal account login and approve the publishing permission.</span></div></li>
+          <li data-s="3"><span class="mn">3</span><div><b>Return here — you're connected</b><span>In the deployed product, the session is saved to your workspace, so the account stays connected long-term.</span></div></li>
+        </ol>
+        <div id="modal-action"></div>
+        <div class="alt"><button class="link-btn" id="modal-cancel" type="button">Cancel</button></div>
+      </div>
+    </div>
+
+    <!-- Upgrade modal -->
+    <div class="overlay" id="upgrade-overlay" role="dialog" aria-modal="true" aria-labelledby="upgrade-title">
+      <div class="modal">
+        <div class="mhead">
+          <span class="picon" style="background:var(--accent);"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 3l2.2 6.6L21 12l-6.8 2.4L12 21l-2.2-6.6L3 12l6.8-2.4L12 3Z"/></svg></span>
+          <h3 id="upgrade-title">Go Premium</h3>
+          <button class="x" id="upgrade-close" type="button" aria-label="Close">✕</button>
+        </div>
+        <p id="upgrade-intro">Your free plan includes <b>3 connected apps</b>. Premium removes the limit — connect all 4 platforms, schedule each one separately, and get priority queue processing.</p>
+        <ol class="msteps">
+          <li class="done"><span class="mn">✓</span><div><b>Free plan</b><span>Up to 3 connected apps — no card needed.</span></div></li>
+          <li class="active"><span class="mn">2</span><div><b>Premium</b><span>Unlimited connected apps, billed securely through Stripe.</span></div></li>
+        </ol>
+        <div id="upgrade-action">
+          <button class="btn btn-accent" id="checkout-btn" type="button">Continue to Stripe Checkout</button>
+          <p id="checkout-msg" style="text-align:center;margin:12px 0 0;font-size:13.5px;"></p>
+        </div>
+        <div class="alt"><button class="link-btn" id="upgrade-cancel" type="button">Maybe later</button></div>
+      </div>
+    </div>
+
+    <script>
+      "use strict";
+
+      /* ================= Site configuration (owner: edit after deploying — see Self-host) ================= */
+      var FREE_APP_LIMIT = 3;            // Free plan: maximum connected apps before Premium is required
+      var WORKER_API_URL = "";           // Cloudflare Worker URL, e.g. "https://api.yourdomain.com"
+      var STRIPE_PUBLISHABLE_KEY = "";   // Owner's Stripe publishable key, e.g. "pk_live_…"
+      /* ================================================================================================ */
+
+      /* ---------------- Platform definitions (official limits) ---------------- */
+      var PLATFORMS = {
+        youtube: {
+          label: "YouTube", via: "via Google", iconClass: "yt",
+          providerBtn: "google", providerName: "Google",
+          domain: "accounts.google.com — Google sign-in",
+          intro: "YouTube publishing runs through your Google account. Continue with Google, pick the account that owns your channel, and approve YouTube upload access.",
+          icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>',
+          rules: "Title ≤ 100 chars · Description ≤ 5,000 chars"
+        },
+        facebook: {
+          label: "Facebook", via: "via Meta", iconClass: "fb",
+          providerBtn: "meta", providerName: "Meta",
+          domain: "facebook.com — Meta official login",
+          intro: "Facebook connects through Meta's official login. Sign in with the account that manages your Page and approve page publishing.",
+          icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 21v-7.2h2.4l.4-2.8h-2.8V9.2c0-.8.2-1.4 1.4-1.4h1.5V5.3c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2H8v2.8h2.4V21h3Z"/></svg>',
+          rules: "Post text ≤ 63,206 chars · Reels 3–90 sec"
+        },
+        instagram: {
+          label: "Instagram", via: "via Meta", iconClass: "ig",
+          providerBtn: "ig", providerName: "Instagram",
+          domain: "instagram.com — official login",
+          intro: "Instagram connects through its official login (a professional account linked to Meta). Approve posting access and your Reels can be published and scheduled.",
+          icon: '<svg viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r="0.6" fill="#fff" stroke="none"/></svg>',
+          rules: "Caption ≤ 2,200 chars · ≤ 30 hashtags · Reel 3 sec–15 min · ≤ 300 MB"
+        },
+        tiktok: {
+          label: "TikTok", via: "official login", iconClass: "tt",
+          providerBtn: "tt", providerName: "TikTok",
+          domain: "tiktok.com — official login",
+          intro: "TikTok connects through its own official login. Approve the Content Posting permission and videos can be posted directly from the queue.",
+          icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 3c.4 2 1.8 3.5 3.9 3.9v3c-1.5 0-2.9-.5-3.9-1.3v6.6c0 3.4-2.4 5.8-5.7 5.8A5.5 5.5 0 0 1 5.3 15c0-3.2 2.6-5.6 6-5.4v3.1c-1.6-.3-2.9.8-2.9 2.3 0 1.4 1.1 2.4 2.4 2.4 1.6 0 2.7-1.1 2.7-2.9V3h3Z"/></svg>',
+          rules: "Caption ≤ 2,200 chars · Video up to 10 min"
+        }
+      };
+      var ORDER = ["youtube", "facebook", "instagram", "tiktok"];
+
+      var GOOGLE_G = '<svg width="19" height="19" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9Z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7Z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44Z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9Z"/></svg>';
+      var META_INF = '<svg width="20" height="20" viewBox="0 0 36 24" aria-hidden="true"><path fill="#fff" d="M27.5 0C22.9 0 19.4 3.6 16.6 9.4L13.2 17c-.9 1.9-2 3-3.2 3-1.9 0-3.2-2.2-3.2-5.9 0-4.4 2-7.6 4.7-7.6 1.5 0 2.9.9 4.2 2.7l2.4-3.4C16.4 2.6 14.1 1.3 11.6 1.3 5.9 1.3 1.4 7 1.4 14.2c0 6 3 9.8 7.4 9.8 3.2 0 5.8-1.9 8-5.9l3.4-7.5c1.6-3.4 3.3-5.4 5.4-5.4 2.1 0 3.4 2.2 3.4 6 0 4.5-2.1 7.8-5 7.8-1.6 0-3-.8-4.3-2.4L17.4 20c1.7 2.4 4 3.7 6.7 3.7 5.9 0 10.5-5.9 10.5-13.5C34.6 4 31.8 0 27.5 0Z" transform="scale(0.95)"/></svg>';
+
+      /* ---------------- State (in-session only) ---------------- */
+      var state = {
+        muse: false,
+        premium: false,
+        connected: { youtube: false, facebook: false, instagram: false, tiktok: false },
+        selected: { youtube: true, facebook: true, instagram: true, tiktok: true },
+        file: null,            // { name, sizeMB, duration (sec|null), res }
+        overrides: {},         // per-platform trimmed caption
+        jobs: 0,               // jobs added to the queue this session
+        queue: []
+      };
+
+      /* ---------------- Step progress ---------------- */
+      function updateStepper() {
+        var done = [
+          connectedCount() > 0,
+          !!state.file,
+          $("title").value.trim().length > 0 || $("caption").value.trim().length > 0,
+          state.jobs > 0
+        ];
+        var lis = $("stepper").children, firstOpen = done.indexOf(false);
+        for (var i = 0; i < lis.length; i++) {
+          lis[i].className = done[i] ? "done" : (i === firstOpen ? "active" : "");
+          lis[i].querySelector(".sn").textContent = done[i] ? "✓" : String(i + 1);
+        }
+      };
+
+      function $(id) { return document.getElementById(id); }
+      function fmtDur(s) {
+        if (s == null || !isFinite(s)) return "—";
+        s = Math.round(s);
+        var m = Math.floor(s / 60), r = s % 60;
+        if (m >= 60) { var h = Math.floor(m / 60); return h + "h " + (m % 60) + "m"; }
+        return m + ":" + (r < 10 ? "0" : "") + r;
+      }
+      function countHashtags(t) { var m = t.match(/#[\p{L}\p{N}_]+/gu); return m ? m.length : 0; }
+      function trimTo(text, limit) {
+        if (text.length <= limit) return text;
+        var cut = text.slice(0, limit);
+        var sp = cut.lastIndexOf(" ");
+        if (sp > limit * 0.6) cut = cut.slice(0, sp);
+        return cut.replace(/\s+$/, "");
+      }
+
+      /* ---------------- Connect cards ---------------- */
+      function providerButton(p) {
+        var P = PLATFORMS[p];
+        if (P.providerBtn === "google")
+          return '<button class="btn btn-google btn-connect" type="button" data-connect="' + p + '">' + GOOGLE_G + ' Continue with Google</button>';
+        if (P.providerBtn === "meta")
+          return '<button class="btn btn-meta btn-connect" type="button" data-connect="' + p + '">' + META_INF + ' Continue with Meta</button>';
+        if (P.providerBtn === "ig")
+          return '<button class="btn btn-ig btn-connect" type="button" data-connect="' + p + '">Log in with Instagram</button>';
+        return '<button class="btn btn-tt btn-connect" type="button" data-connect="' + p + '">Continue with TikTok</button>';
+      }
+
+      function buildConnectCards() {
+        var html = "";
+        ORDER.forEach(function (p) {
+          var P = PLATFORMS[p];
+          html += '<div class="ccard" id="ccard-' + p + '">'
+            + '<div class="top"><span class="picon ' + P.iconClass + '">' + P.icon + '</span>'
+            + '<div><b>' + P.label + '</b><span>' + P.via + '</span></div></div>'
+            + '<p>' + P.rules + '</p>'
+            + '<span class="status off" id="status-' + p + '"><span class="dot"></span>Not connected</span>'
+            + providerButton(p)
+            + '<button class="btn btn-disconnect" type="button" data-disconnect="' + p + '">Disconnect</button>'
+            + '</div>';
+        });
+        $("connect-grid").innerHTML = html;
+        ORDER.forEach(function (p) {
+          document.querySelector('[data-connect="' + p + '"]').addEventListener("click", function () { openConnect(p); });
+          document.querySelector('[data-disconnect="' + p + '"]').addEventListener("click", function () { setConnected(p, false); });
+        });
+      }
+
+      function setConnected(p, on) {
+        state.connected[p] = on;
+        var card = $("ccard-" + p), st = $("status-" + p);
+        card.classList.toggle("connected", on);
+        st.className = "status " + (on ? "on" : "off");
+        st.innerHTML = '<span class="dot"></span>' + (on ? "Connected" : "Not connected");
+        updatePlanBar();
+        updateStepper();
+        refreshPublishMsg();
+      }
+
+      /* ---------------- Freemium plan ---------------- */
+      function connectedCount() { return ORDER.filter(function (p) { return state.connected[p]; }).length; }
+      function updatePlanBar() {
+        var n = connectedCount();
+        var badge = $("plan-badge"), usage = $("plan-usage"), dots = $("plan-dots");
+        var dhtml = "";
+        for (var i = 0; i < FREE_APP_LIMIT; i++) dhtml += '<i class="' + (i < n ? "used" : "") + '"></i>';
+        dots.innerHTML = dhtml;
+        if (state.premium) {
+          badge.textContent = "Premium"; badge.classList.add("premium");
+          usage.innerHTML = "<b>" + n + "</b> apps connected — unlimited on Premium";
+          $("upgrade-btn").style.display = "none";
+        } else {
+          badge.textContent = "Free plan"; badge.classList.remove("premium");
+          usage.innerHTML = "<b>" + n + " of " + FREE_APP_LIMIT + "</b> apps connected — free includes up to " + FREE_APP_LIMIT;
+          $("upgrade-btn").style.display = "";
+        }
+      }
+
+      /* ---------------- Muse sign-in ---------------- */
+      $("muse-btn").addEventListener("click", function () { openConnect("muse"); });
+
+      /* ---------------- Connect modal ---------------- */
+      var modalPlatform = null;
+      function openConnect(p) {
+        // Freemium gate: connecting beyond the free limit requires Premium.
+        if (p !== "muse" && !state.connected[p] && !state.premium && connectedCount() >= FREE_APP_LIMIT) {
+          openUpgrade(PLATFORMS[p].label);
+          return;
+        }
+        modalPlatform = p;
+        var isMuse = p === "muse";
+        var P = isMuse ? null : PLATFORMS[p];
+        $("modal-icon").className = "picon " + (isMuse ? "" : P.iconClass);
+        $("modal-icon").style.background = isMuse ? "var(--ink)" : "";
+        $("modal-icon").innerHTML = isMuse
+          ? '<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 3l2.2 6.6L21 12l-6.8 2.4L12 21l-2.2-6.6L3 12l6.8-2.4L12 3Z"/></svg>'
+          : P.icon;
+        $("modal-title").textContent = isMuse ? "Sign in with Muse" : "Connect " + P.label;
+        $("modal-intro").textContent = isMuse
+          ? "Continue with your Muse account to open your workspace. Your connected platforms and publishing queue are tied to this sign-in."
+          : P.intro;
+        $("modal-domain").textContent = isMuse ? "muse — official Muse sign-in" : P.domain;
+        $("modal-step1").textContent = isMuse
+          ? "You'll be taken to Muse's own sign-in — this site never sees your password."
+          : "You'll be taken to the provider's own page — this site never sees your password.";
+        setModalStep(1);
+        $("modal-action").innerHTML =
+          '<button class="btn btn-accent" id="modal-go" type="button">Continue to ' + (isMuse ? "Muse" : P.providerName) + ' sign-in</button>';
+        $("modal-go").addEventListener("click", modalWaiting);
+        $("overlay").classList.add("open");
+      }
+      function setModalStep(n) {
+        var lis = $("modal-steps").children;
+        for (var i = 0; i < lis.length; i++) {
+          var s = i + 1;
+          lis[i].className = s < n ? "done" : (s === n ? "active" : "dim");
+          lis[i].querySelector(".mn").textContent = s < n ? "✓" : String(s);
+        }
+      }
+      var PROVIDER_FOR = { youtube: "google", facebook: "meta", instagram: "meta", tiktok: "tiktok" };
+      function modalWaiting() {
+        setModalStep(2);
+        var p = modalPlatform;
+        // Deployed site: hand over to the automation API, which redirects to the
+        // provider's real sign-in page and brings the user back here connected.
+        if (WORKER_API_URL && p && p !== "muse") {
+          $("modal-action").innerHTML =
+            '<p style="text-align:center;margin:10px 0 6px;font-weight:600;">Opening the official ' + PLATFORMS[p].providerName + ' sign-in…</p>';
+          var ret = location.href.split("#")[0].split("?")[0];
+          var target = WORKER_API_URL.replace(/\/$/, "") + "/auth/" + PROVIDER_FOR[p]
+            + "/start?platform=" + encodeURIComponent(p) + "&return=" + encodeURIComponent(ret);
+          setTimeout(function () { location.href = target; }, 700);
+          return;
+        }
+        var pname = p === "muse" ? "Muse" : PLATFORMS[p].providerName;
+        $("modal-action").innerHTML =
+          '<p style="text-align:center;margin:10px 0 14px;font-weight:600;">This preview does not open a real ' + pname + ' tab yet.<br /><span style="font-weight:500;color:var(--ink-2);font-size:13.5px;">On the live site, this button sends you to ' + pname + '\'s own sign-in page and you return here connected. For now, you can preview how the connected state looks.</span></p>'
+          + '<button class="btn btn-accent" id="modal-done" type="button">Preview the connected state</button>';
+        $("modal-done").addEventListener("click", modalDone);
+      }
+      function modalDone() {
+        setModalStep(3);
+        var p = modalPlatform;
+        $("modal-action").innerHTML =
+          '<p style="text-align:center;font-weight:700;color:var(--ok);margin:6px 0 4px;">Connected — preview state for this session.</p>'
+          + '<p style="text-align:center;font-weight:500;color:var(--ink-2);font-size:13.5px;margin:0 0 14px;">On the live site, this state comes back from the provider\'s own sign-in.</p>'
+          + '<button class="btn btn-accent" id="modal-finish" type="button">Done</button>';
+        $("modal-finish").addEventListener("click", closeModal);
+        if (p === "muse") {
+          state.muse = true;
+          $("muse-btn").style.display = "none";
+          $("muse-chip").classList.add("show");
+          refreshPublishMsg();
+        } else {
+          setConnected(p, true);
+        }
+      }
+      function closeModal() { $("overlay").classList.remove("open"); modalPlatform = null; }
+      $("modal-close").addEventListener("click", closeModal);
+      $("modal-cancel").addEventListener("click", closeModal);
+      $("overlay").addEventListener("click", function (e) { if (e.target === this) closeModal(); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeModal(); closeUpgrade(); } });
+
+      /* ---------------- Upgrade / Stripe checkout ---------------- */
+      function openUpgrade(platformLabel) {
+        if (platformLabel) {
+          $("upgrade-intro").innerHTML = "Connecting <b>" + platformLabel + "</b> would be app number " + (FREE_APP_LIMIT + 1) + " — your free plan includes <b>" + FREE_APP_LIMIT + " connected apps</b>. Premium removes the limit: connect all 4 platforms, schedule each one separately, and get priority queue processing.";
+        }
+        $("checkout-msg").textContent = "";
+        $("upgrade-overlay").classList.add("open");
+      }
+      function closeUpgrade() { $("upgrade-overlay").classList.remove("open"); }
+      $("upgrade-btn").addEventListener("click", function () { openUpgrade(null); });
+      $("upgrade-btn-2").addEventListener("click", function () { openUpgrade(null); });
+      $("upgrade-close").addEventListener("click", closeUpgrade);
+      $("upgrade-cancel").addEventListener("click", closeUpgrade);
+      $("upgrade-overlay").addEventListener("click", function (e) { if (e.target === this) closeUpgrade(); });
+      $("checkout-btn").addEventListener("click", function () {
+        var msg = $("checkout-msg");
+        if (!WORKER_API_URL || !STRIPE_PUBLISHABLE_KEY) {
+          msg.innerHTML = "Checkout activates as soon as the site owner connects their Stripe account — the exact steps are in <b>Self-host → Payments</b> below.";
+          msg.style.color = "var(--warn)";
+          return;
+        }
+        msg.textContent = "Opening secure Stripe checkout…";
+        msg.style.color = "var(--ink-2)";
+        fetch(WORKER_API_URL.replace(/\/$/, "") + "/api/checkout", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            userId: "web-user",
+            successUrl: location.href.split("#")[0] + "#app",
+            cancelUrl: location.href.split("#")[0] + "#pricing"
+          })
+        }).then(function (r) { return r.json(); }).then(function (data) {
+          if (data && data.url) { location.href = data.url; }
+          else { msg.textContent = "Checkout could not be opened. Please try again."; msg.style.color = "var(--err)"; }
+        }).catch(function () {
+          msg.textContent = "Checkout could not be opened. Please try again."; msg.style.color = "var(--err)";
+        });
+      });
+
+      /* ---------------- File handling ---------------- */
+      var fileInput = $("file"), drop = $("drop"), objUrl = null;
+      drop.addEventListener("dragover", function (e) { e.preventDefault(); drop.classList.add("over"); });
+      drop.addEventListener("dragleave", function () { drop.classList.remove("over"); });
+      drop.addEventListener("drop", function (e) {
+        e.preventDefault(); drop.classList.remove("over");
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+      });
+      fileInput.addEventListener("change", function () { if (fileInput.files[0]) handleFile(fileInput.files[0]); });
+
+      function handleFile(f) {
+        if (objUrl) URL.revokeObjectURL(objUrl);
+        objUrl = URL.createObjectURL(f);
+        state.file = { name: f.name, sizeMB: f.size / (1024 * 1024), duration: null, res: "—" };
+        var v = $("preview");
+        v.src = objUrl;
+        $("fi-name").textContent = f.name;
+        $("fi-size").textContent = state.file.sizeMB.toFixed(1) + " MB";
+        $("fi-dur").textContent = "reading…";
+        $("fi-res").textContent = "—";
+        $("fileinfo").classList.add("show");
+        v.addEventListener("loadedmetadata", function onMeta() {
+          v.removeEventListener("loadedmetadata", onMeta);
+          if (isFinite(v.duration)) state.file.duration = v.duration;
+          if (v.videoWidth) state.file.res = v.videoWidth + " × " + v.videoHeight;
+          $("fi-dur").textContent = fmtDur(state.file.duration);
+          $("fi-res").textContent = state.file.res;
+          validateAll();
+        });
+        validateAll();
+      }
+      $("fi-remove").addEventListener("click", function () {
+        state.file = null;
+        if (objUrl) { URL.revokeObjectURL(objUrl); objUrl = null; }
+        $("preview").removeAttribute("src"); $("preview").load();
+        fileInput.value = "";
+        $("fileinfo").classList.remove("show");
+        validateAll();
+      });
+
+      /* ---------------- Validation ---------------- */
+      function captionFor(p) {
+        return state.overrides[p] != null ? state.overrides[p] : $("caption").value;
+      }
+      function checksFor(p) {
+        var title = $("title").value, cap = captionFor(p), f = state.file, out = [];
+        function row(label, val, bad, good) { out.push({ label: label, val: val, bad: !!bad, good: !!good }); }
+        if (p === "youtube") {
+          row("Title", title.length + " / 100", title.length > 100, title.length > 0 && title.length <= 100);
+          row("Description", cap.length.toLocaleString() + " / 5,000", cap.length > 5000, cap.length <= 5000);
+        } else if (p === "facebook") {
+          row("Post text", cap.length.toLocaleString() + " / 63,206", cap.length > 63206, cap.length <= 63206);
+          if (f && f.duration != null) row("Reel length", fmtDur(f.duration) + " · 3s–90s", f.duration < 3 || f.duration > 90, f.duration >= 3 && f.duration <= 90);
+          else row("Reel length", "add a video", false, false);
+        } else if (p === "instagram") {
+          var tags = countHashtags(cap);
+          row("Caption", cap.length.toLocaleString() + " / 2,200", cap.length > 2200, cap.length <= 2200);
+          row("Hashtags", tags + " / 30", tags > 30, tags <= 30);
+          if (f) {
+            row("Reel length", fmtDur(f.duration) + " · 3s–15m", f.duration != null && (f.duration < 3 || f.duration > 900), f.duration != null && f.duration >= 3 && f.duration <= 900);
+            row("File size", f.sizeMB.toFixed(0) + " / 300 MB", f.sizeMB > 300, f.sizeMB <= 300);
+          } else { row("Reel length", "add a video", false, false); row("File size", "add a video", false, false); }
+        } else if (p === "tiktok") {
+          row("Caption", cap.length.toLocaleString() + " / 2,200", cap.length > 2200, cap.length <= 2200);
+          if (f && f.duration != null) row("Video length", fmtDur(f.duration) + " · ≤ 10m", f.duration > 600, f.duration <= 600);
+          else row("Video length", "add a video", false, false);
+        }
+        return out;
+      }
+      function hasError(p) { return checksFor(p).some(function (c) { return c.bad; }); }
+
+      function buildPickCards() {
+        var html = "";
+        ORDER.forEach(function (p) {
+          var P = PLATFORMS[p];
+          html += '<div class="pcard" id="pcard-' + p + '">'
+            + '<header><span class="picon ' + P.iconClass + '">' + P.icon + '</span><b>' + P.label + '</b>'
+            + '<label class="switch"><input type="checkbox" id="sel-' + p + '" ' + (state.selected[p] ? "checked" : "") + ' aria-label="Publish to ' + P.label + '" /></label></header>'
+            + '<ul class="vlist" id="vlist-' + p + '"></ul>'
+            + '<div class="note" id="note-' + p + '"></div>'
+            + '<div class="psched" id="psched-' + p + '"><label for="ptime-' + p + '">' + P.label + ' publish time · Asia/Dhaka</label><input type="datetime-local" id="ptime-' + p + '" /></div>'
+            + '<div class="trimrow" id="trimrow-' + p + '"><button class="btn btn-ghost btn-small" type="button" data-trim="' + p + '">Trim caption to fit ' + P.label + '</button></div>'
+            + '</div>';
+        });
+        $("pick-grid").innerHTML = html;
+        ORDER.forEach(function (p) {
+          $("sel-" + p).addEventListener("change", function () {
+            state.selected[p] = this.checked;
+            syncPerPlatform();
+            validateAll();
+          });
+          document.querySelector('[data-trim="' + p + '"]').addEventListener("click", function () {
+            var limit = p === "youtube" ? 5000 : (p === "facebook" ? 63206 : 2200);
+            state.overrides[p] = trimTo($("caption").value, limit);
+            if (p === "youtube" && $("title").value.length > 100) $("title").value = trimTo($("title").value, 100);
+            validateAll();
+          });
+        });
+      }
+
+      function validateAll() {
+        ORDER.forEach(function (p) {
+          var card = $("pcard-" + p);
+          card.classList.toggle("off", !state.selected[p]);
+          var list = $("vlist-" + p), html = "";
+          checksFor(p).forEach(function (c) {
+            html += '<li class="' + (c.bad ? "bad" : (c.good ? "good" : "")) + '"><span>' + c.label + '</span><span class="v">' + c.val + '</span></li>';
+          });
+          list.innerHTML = html;
+          var err = hasError(p);
+          $("trimrow-" + p).classList.toggle("show", err && state.selected[p]);
+          var note = $("note-" + p);
+          if (state.overrides[p] != null) {
+            note.textContent = "Using a trimmed caption for " + PLATFORMS[p].label + " only — your original text stays untouched for the other platforms.";
+            note.classList.add("show");
+          } else { note.classList.remove("show"); }
+        });
+        updateStepper();
+        refreshPublishMsg();
+      }
+      $("title").addEventListener("input", function () { delete state.overrides.youtube; validateAll(); });
+      $("caption").addEventListener("input", function () { state.overrides = {}; validateAll(); });
+
+      /* ---------------- Schedule + publish ---------------- */
+      document.querySelectorAll('input[name="when"]').forEach(function (r) {
+        r.addEventListener("change", function () {
+          var later = document.querySelector('input[name="when"]:checked').value === "later";
+          $("when-box").classList.toggle("show", later);
+          $("sched-mode").classList.toggle("show", later);
+          syncPerPlatform();
+          refreshPublishMsg();
+        });
+      });
+      $("per-platform").addEventListener("change", syncPerPlatform);
+      function syncPerPlatform() {
+        var later = document.querySelector('input[name="when"]:checked').value === "later";
+        var per = later && $("per-platform").checked;
+        ORDER.forEach(function (p) {
+          var el = $("psched-" + p);
+          if (el) el.classList.toggle("show", per && state.selected[p]);
+        });
+      }
+      // Format a datetime-local value as an Asia/Dhaka wall-clock label (input is entered in Dhaka time).
+      function fmtDhaka(wv) {
+        var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(wv || "");
+        if (!m) return wv;
+        var months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+        var h = parseInt(m[4], 10), ap = h >= 12 ? "PM" : "AM", h12 = h % 12 === 0 ? 12 : h % 12;
+        return parseInt(m[3], 10) + " " + months[parseInt(m[2], 10) - 1] + " " + m[1] + ", " + h12 + ":" + m[5] + " " + ap + " (Asia/Dhaka)";
+      }
+
+      function selectedPlatforms() { return ORDER.filter(function (p) { return state.selected[p]; }); }
+      function refreshPublishMsg() {
+        var msg = $("publish-msg"), btn = $("publish-btn");
+        var sel = selectedPlatforms();
+        var conn = sel.filter(function (p) { return state.connected[p]; });
+        btn.disabled = false;
+        if (!state.file) { msg.textContent = "Add a video to publish."; msg.className = "publish-msg"; return; }
+        if (sel.length === 0) { msg.textContent = "Select at least one platform."; msg.className = "publish-msg"; return; }
+        if (conn.length === 0) { msg.textContent = "Jobs will be queued as “waiting” until you connect the selected accounts above."; msg.className = "publish-msg"; return; }
+        msg.textContent = conn.length + " of " + sel.length + " selected platform" + (sel.length > 1 ? "s are" : " is") + " connected and ready.";
+        msg.className = "publish-msg";
+      }
+
+      $("publish-btn").addEventListener("click", function () {
+        var msg = $("publish-msg");
+        if (!state.file) { msg.textContent = "Add a video first — step 2 above."; msg.className = "publish-msg err"; $("drop").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+        var sel = selectedPlatforms();
+        if (sel.length === 0) { msg.textContent = "Select at least one platform in step 3."; msg.className = "publish-msg err"; return; }
+        var later = document.querySelector('input[name="when"]:checked').value === "later";
+        var perPlatform = later && $("per-platform").checked;
+        var times = {};
+        if (later && !perPlatform) {
+          var wv = $("when-input").value;
+          if (!wv) { msg.textContent = "Pick a date and time for the scheduled publish."; msg.className = "publish-msg err"; return; }
+          sel.forEach(function (p) { times[p] = fmtDhaka(wv); });
+        } else if (later && perPlatform) {
+          var missing = null;
+          sel.forEach(function (p) {
+            var v = $("ptime-" + p).value;
+            if (!v) missing = p; else times[p] = fmtDhaka(v);
+          });
+          if (missing) { msg.textContent = "Pick a publish time on the " + PLATFORMS[missing].label + " card in step 3 — or untick per-platform scheduling."; msg.className = "publish-msg err"; return; }
+        }
+        $("queue-empty") && $("queue-empty").remove();
+        sel.forEach(function (p) { addQueueItem(p, later, times[p] || "Now"); });
+        state.jobs += sel.length;
+        updateStepper();
+        msg.textContent = "Added " + sel.length + " job" + (sel.length > 1 ? "s" : "") + " to the queue below.";
+        msg.className = "publish-msg";
+        $("queue").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+
+      function addQueueItem(p, later, whenTxt) {
+        var P = PLATFORMS[p];
+        var title = ($("title").value || state.file.name).slice(0, 90);
+        var status, cls;
+        if (!state.connected[p]) { status = "Waiting — connect " + P.label; cls = "wait"; }
+        else if (hasError(p)) { status = "Blocked — fix the limits in step 3"; cls = "blocked"; }
+        else if (later) { status = "Scheduled · " + whenTxt; cls = "sched"; }
+        else { status = "Queued for publishing"; cls = "queued"; }
+        var el = document.createElement("div");
+        el.className = "qitem";
+        el.innerHTML = '<span class="picon ' + P.iconClass + '">' + P.icon + '</span>'
+          + '<div class="body"><b></b><span>' + P.label + ' · ' + (later ? "Scheduled for " + whenTxt : "Publish now") + ' · ' + state.file.name + '</span>'
+          + '<div class="progress"><i></i></div></div>'
+          + '<span class="badge ' + cls + '">' + status + '</span>';
+        el.querySelector("b").textContent = title;
+        var q = $("queue");
+        q.insertBefore(el, q.firstChild);
+        if ((cls === "queued" || cls === "sched") && WORKER_API_URL) {
+          var badge2 = el.querySelector(".badge");
+          badge2.textContent = "Sending to the automation API…";
+          badge2.className = "badge wait";
+          fetch(WORKER_API_URL.replace(/\/$/, "") + "/api/queue", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              userId: "web-user",
+              platform: p,
+              title: title,
+              caption: captionFor(p),
+              publishAt: later ? whenTxt : "now"
+            })
+          }).then(function (r) {
+            if (!r.ok) throw new Error("queue");
+            badge2.textContent = later ? "Scheduled · " + whenTxt : "Queued with the automation API";
+            badge2.className = "badge " + (later ? "sched" : "queued");
+          }).catch(function () {
+            badge2.textContent = "Could not reach the automation API";
+            badge2.className = "badge blocked";
+          });
+        } else if (cls === "queued") {
+          var bar = el.querySelector(".progress"), fill = el.querySelector(".progress i"), badge = el.querySelector(".badge");
+          bar.classList.add("show");
+          var pct = 0;
+          var t = setInterval(function () {
+            pct += 20;
+            fill.style.width = pct + "%";
+            if (pct >= 100) {
+              clearInterval(t);
+              bar.classList.remove("show");
+              badge.textContent = "Ready — in the publishing queue";
+            }
+          }, 260);
+        }
+      }
+
+      /* ---------------- Init ---------------- */
+      buildConnectCards();
+      buildPickCards();
+      updatePlanBar();
+      validateAll();
+      updateStepper();
+      refreshPublishMsg();
+
+      /* Returning from an official provider sign-in: the automation API sends the
+         browser back with ?connected=<platform> after storing the token. */
+      (function handleOAuthReturn() {
+        var c = null;
+        try { c = new URLSearchParams(location.search).get("connected"); } catch (e) { /* older browser */ }
+        if (c && PLATFORMS[c]) {
+          setConnected(c, true);
+          try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) { /* ignore */ }
+          var panel = $("connect-panel");
+          if (panel) panel.scrollIntoView({ block: "start" });
+        }
+      })();
+    </script>
+  </body>
+</html>
